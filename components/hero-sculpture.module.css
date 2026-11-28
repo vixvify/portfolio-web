@@ -68,13 +68,32 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .system { animation: libration 12s ease-in-out infinite alternate; }
+  .system { animation: libration 6s ease-in-out infinite alternate; }
+  .flare { animation: glimmer 3s ease-in-out infinite alternate; }
+  .sky::after {
+    content: "";
+    position: absolute;
+    left: 9%;
+    top: 11%;
+    width: clamp(3rem, 9vw, 8rem);
+    height: 2px;
+    border-radius: 100%;
+    background: linear-gradient(90deg, transparent, #b5b1ff 78%, white);
+    animation: meteor 5.5s ease-in infinite;
+    pointer-events: none;
+  }
+  @keyframes glimmer { to { opacity: .35; transform: rotate(40deg) scale(.65); } }
+  @keyframes meteor {
+    0% { opacity: 0; transform: rotate(20deg) translateX(-80%); }
+    8% { opacity: .9; }
+    26%, 100% { opacity: 0; transform: rotate(20deg) translateX(270%); }
+  }
   @keyframes libration {
-    to { transform: translateY(-48%) rotate(-19deg); }
+    to { transform: translateY(-46%) rotate(-15deg); }
   }
 }
 
 @media (max-width: 767px) {
-  .system { width: min(112vw, 35rem); top: 29%; left: 50%; translate: -50% 0; }
-  .flare { left: 14%; top: 12%; }
+  .system { width: clamp(7rem,35vw,13rem); top: 22%; left: 80%; }
+  .flare { left: 62%; top: 13%; width: 10px; }
 }
