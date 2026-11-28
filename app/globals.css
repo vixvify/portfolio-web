@@ -740,7 +740,7 @@ summary:focus-visible {
     height: 88px;
   }
   .transmission {
-    font-size: clamp(2.8rem, 16vw, 6rem);
+    font-size: clamp(3.2rem, 18vw, 7rem);
   }
   .atlas-body {
     width: calc(100% - 2.5rem);

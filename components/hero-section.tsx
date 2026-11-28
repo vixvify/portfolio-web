@@ -19,8 +19,10 @@ export function HeroSection() {
               <Image
                 src={profilePhoto}
                 alt="Portrait of Vixvify"
-                width={112}
-                height={112}
+                fill
+                sizes="(max-width: 767px) 88px, 206px"
+                quality={100}
+                unoptimized
                 priority
               />
             ) : (
