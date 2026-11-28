@@ -1,14 +1,7 @@
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <a href="#top" className="brand-mark">
-        <span className="brand-symbol">V</span>
-        <span>vixvify</span>
-      </a>
-      <nav
-        className="site-navigation"
-        aria-label="Main navigation"
-      >
+      <nav className="site-navigation" aria-label="Main navigation">
         {[
           { label: "Projects", href: "#projects" },
           { label: "Toolkit", href: "#stack" },
