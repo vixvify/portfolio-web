@@ -10,13 +10,17 @@ export default function Home() {
   return (
     <main className="site-shell min-h-screen">
       <LoadingScreen />
+      <SiteHeader />
       <div className="page-content">
-        <SiteHeader />
         <HeroSection />
-        <ProjectsSection />
-        <StackSection />
-        <ExperienceSection />
-        <ContactSection />
+        <div className="atlas-body">
+          <ProjectsSection />
+          <div className="profile-spread">
+            <StackSection />
+            <ExperienceSection />
+          </div>
+          <ContactSection />
+        </div>
       </div>
     </main>
   );

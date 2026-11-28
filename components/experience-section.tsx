@@ -5,10 +5,8 @@ export function ExperienceSection() {
     <section id="experience" className="section-block">
       <div className="section-heading">
         <div>
-          <p className="section-kicker"><span>03</span> / experience</p>
-          <h2>Learning by building<span className="heading-dot">.</span></h2>
+          <h2>Experience<span className="heading-dot">.</span></h2>
         </div>
-        <p className="section-note">Small teams, ambitious briefs,<br className="hidden sm:block" /> lots of learning in public.</p>
       </div>
 
       <div className="experience-list">

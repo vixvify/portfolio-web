@@ -10,10 +10,8 @@ export default function ProjectsPage() {
           <Link href="/" className="projects-archive-back">Back to home <span aria-hidden="true">↗</span></Link>
         </header>
         <section className="projects-archive-hero">
-          <p className="section-kicker"><span>Index</span> / the collection</p>
           <div className="projects-archive-hero-grid">
-            <h1>Work<span className="heading-dot">.</span></h1>
-            <p>Useful tools. Curious experiments.<br />A collection of things I&apos;ve built,<br />and things I&apos;ve learned along the way.</p>
+            <h1>Projects<span className="heading-dot">.</span></h1>
           </div>
         </section>
         <ProjectArchive />

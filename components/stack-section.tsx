@@ -6,10 +6,8 @@ export function StackSection() {
     <section id="stack" className="section-block">
       <div className="section-heading">
         <div>
-          <p className="section-kicker"><span>02</span> / toolkit</p>
-          <h2>The tools behind it<span className="heading-dot">.</span></h2>
+          <h2>Toolkit<span className="heading-dot">.</span></h2>
         </div>
-        <p className="section-note">A practical stack for shipping<br className="hidden sm:block" /> from first sketch to production.</p>
       </div>
       <div className="stack-grid">
         <div className="stack-column">

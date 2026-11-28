@@ -169,6 +169,22 @@ export const projects: Project[] = [
 export const allProjects: Project[] = [
   ...projects,
   {
+    name: "Cinefind",
+    type: "AI Recommendation System",
+    image: "/cinefind.png",
+    description:
+      "An AI-powered movie recommendation system that suggests movies based on user preferences using content-based filtering and TF-IDF.",
+    stack: ["Next.js", "Python", "Scikit-learn"],
+  },
+  {
+    name: "Cipher Quest",
+    type: "Desktop Game",
+    image: "/cipher.png",
+    description:
+      "An interactive cybersecurity puzzle game featuring challenges in cryptography, Linux commands, and SQL, designed to promote learning through gameplay.",
+    stack: ["Java", "JavaFX", "Maven"],
+  },
+  {
     name: "Pirahus",
     type: "Web platform",
     image: "/pirahus.png",
@@ -184,37 +200,6 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    name: "Airplane Reservation System",
-    type: "Concurrent reservation system",
-    image: "/os.png",
-    description:
-      "A concurrent reservation system for managing airplane seats while handling simultaneous bookings.",
-    stack: ["C++"],
-  },
-  {
-    name: "Linear System Solver",
-    type: "Calculation tool",
-    image: "/matrix.png",
-    description:
-      "A numerical methods tool for solving systems of linear equations using Gauss Elimination, Gauss Jordan, LU Factorization, and Inverse Matrix techniques.",
-    stack: ["Next.js"],
-  },
-  {
-    name: "Matrix Analyzer",
-    type: "Calculation tool",
-    image: "/matrix analyzer.png",
-    description:
-      "A matrix analysis tool for calculating eigenvalues and eigenvectors and checking whether a matrix can be diagonalized.",
-    stack: ["Next.js"],
-  },
-  {
-    name: "IMAX Simulation",
-    type: "Web simulation",
-    image: "/imax.png",
-    description: "A web-based simulation of an IMAX theatre.",
-    stack: ["Next.js"],
-  },
-  {
     name: "Bangkok Planetarium",
     type: "Web simulation",
     image: "/bangkok planetarium.png",
@@ -228,14 +213,6 @@ export const allProjects: Project[] = [
     description:
       "A storytelling website for people experiencing imposter syndrome.",
     stack: ["Next.js"],
-  },
-  {
-    name: "Graph Algorithm Visualizer",
-    type: "Algorithm visualizer",
-    image: "/Graph Algorithm Visualizer.png",
-    description:
-      "A visualizer for graph algorithms including Dijkstra, DFS, BFS, Prim, and Kruskal.",
-    stack: ["React"],
   },
 ];
 
