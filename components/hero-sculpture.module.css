@@ -4,8 +4,8 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 78% 38%, #48236b55, transparent 46%),
-    linear-gradient(113deg, transparent 34%, #30215b52 55%, #70498336 61%, transparent 74%);
+    radial-gradient(ellipse at 78% 38%, #21548166, transparent 46%),
+    linear-gradient(113deg, transparent 34%, #16365652 55%, #628db936 61%, transparent 74%);
 }
 
 .system {
@@ -23,9 +23,9 @@
   inset: 23%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 28% 19%, transparent 16%, #4a346122 34%, #150d31c9 67%, #09081c 82%),
-    repeating-radial-gradient(ellipse 230% 80% at 38% -53%, #f6dafa 0%, #c6b7ef 1.8%, #9a88cb 3.1%, #968ed1 4%, #a1cee0 6.8%, #a594d5 9%, #e0b3db 11%, #cb91b8 12.3%, #edc2d8 14%);
-  box-shadow: inset 2px 2px 7px #fff2fd, inset -2px -2px 9px #887bb3, 0 0 24px #a780fa38, 0 0 85px #9548ff30;
+    radial-gradient(circle at 28% 19%, transparent 16%, #24496222 34%, #112941c9 67%, #071420 82%),
+    repeating-radial-gradient(ellipse 230% 80% at 38% -53%, #e3f3ff 0%, #a1c3e3 1.8%, #789abf 3.1%, #819dc3 4%, #a1cee0 6.8%, #759db9 9%, #e0b3db 11%, #8998bf 12.3%, #edc2d8 14%);
+  box-shadow: inset 2px 2px 7px #fff2fd, inset -2px -2px 9px #887bb3, 0 0 24px #89c9fa38, 0 0 85px #539ee730;
 }
 
 .planet::after {
@@ -33,7 +33,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(#1d114d55 .6px, transparent .9px) 0 0 / 3px 3px;
+  background: radial-gradient(#102c4755 .6px, transparent .9px) 0 0 / 3px 3px;
 }
 
 .rings {
@@ -41,9 +41,9 @@
   inset: 36% 2%;
   border-radius: 50%;
   background: repeating-radial-gradient(ellipse closest-side,
-    transparent 0% 55%, #9372c288 56% 61%, #e3a9dd 62% 63%, #a691cb 64% 68%,
-    #5e527b 69% 70%, transparent 71% 74%, #b4adc9 75% 78%, #ebd6ff 79% 80%,
-    #998dbf 81% 85%, #6b6084 86% 88%, transparent 89% 92%, #a697bb 93% 94%, transparent 95% 100%);
+    transparent 0% 55%, #719ec788 56% 61%, #e3a9dd 62% 63%, #8faecb 64% 68%,
+    #486680 69% 70%, transparent 71% 74%, #afc4dc 75% 78%, #ebd6ff 79% 80%,
+    #998dbf 81% 85%, #54718d 86% 88%, transparent 89% 92%, #a697bb 93% 94%, transparent 95% 100%);
 }
 .foreground { clip-path: inset(50% 0 0); }
 
@@ -54,7 +54,7 @@
   right: 13%;
   top: 23%;
   border-radius: 50%;
-  background: radial-gradient(circle at 25% 22%, #fff1fe, #c6a4dc 20%, #563f7c 49%, #161028 79%);
+  background: radial-gradient(circle at 25% 22%, #fff1fe, #c6a4dc 20%, #563f7c 49%, #0c1c32 79%);
 }
 
 .flare {
@@ -78,7 +78,7 @@
     width: clamp(3rem, 9vw, 8rem);
     height: 2px;
     border-radius: 100%;
-    background: linear-gradient(90deg, transparent, #b5b1ff 78%, white);
+    background: linear-gradient(90deg, transparent, #99d6ff 78%, white);
     animation: meteor 5.5s ease-in infinite;
     pointer-events: none;
   }

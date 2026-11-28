@@ -232,6 +232,8 @@ export const allProjects: Project[] = [
   },
 ];
 
+export const profilePhoto: string | null = "/profile.png";
+
 export const contacts = [
   { label: "GitHub", value: "vixvify", href: "https://github.com/vixvify" },
   {
