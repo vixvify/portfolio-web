@@ -61,9 +61,35 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   95% { clip-path: inset(23% 0 65%); transform: translateX(-.038em); }
   97% { clip-path: inset(71% 0 20%); transform: translateX(.033em); }
 }
-@media (prefers-reduced-motion: no-preference) { .transmission span { animation: signal-cut 6s steps(1,end) infinite; } }
+@media (prefers-reduced-motion: no-preference) {
+  .transmission span { animation: signal-cut 4s steps(1,end) infinite; }
+  .galaxy-copy > * { animation: arrive .85s cubic-bezier(.16,1,.3,1) backwards; }
+  .galaxy-copy h1 { animation-delay: .1s; }
+  .galaxy-bio { animation-delay: .2s; }
+  .hero-actions { animation-delay: .3s; }
+  .projects-archive-card { animation: arrive .45s ease-out backwards; }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 
 .atlas-body { width: min(100% - clamp(2.5rem,8vw,9rem),80rem); margin: auto; }
+.github-profile { border: 1px solid var(--line); border-radius: 99px; padding-inline: 1rem; }
+.github-profile:hover { border-color: var(--signal); color: var(--signal); }
+.about-intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem 3rem; padding-block: clamp(2rem,5vw,4rem); border-bottom: 1px solid var(--line); }
+.about-intro h2 { color: var(--signal); font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+.about-copy { flex: 1 1 26rem; min-width: 0; }
+.about-lead {
+  max-width: 28ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3.5vw, 3.25rem);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+.about-lead em { color: var(--pink); }
+.about-detail { max-width: 59ch; margin-top: 1rem; color: var(--muted); font-size: clamp(.95rem,1.45vw,1.15rem); line-height: 1.65; }
 .section-block { padding-top: clamp(3.75rem,6vw,6rem); min-width: 0; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
 .section-heading h2, .contact-invitation h2, .projects-archive-hero h1 { font-weight: 650; letter-spacing: -.065em; line-height: 1; }
@@ -127,9 +153,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .site-header { position: static; height: auto; flex-direction: row; align-items: center; padding: .85rem 1.25rem; border: 0; }
   .site-navigation { position: fixed; z-index: 20; inset: auto 0 0; display: flex; justify-content: space-around; gap: 0; padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); background: #100d20f5; border-top: 1px solid var(--line); }
   .nav-link { min-height: 44px; font-size: .7rem; }
-  .galaxy-hero { min-height: clamp(28rem,76svh,41rem); }
-  .galaxy-copy { padding: 12rem 1rem 2.5rem; }
-  .transmission { font-size: clamp(5.2rem,20vw,8rem); }
+  .galaxy-hero { min-height: 0; place-items: center start; }
+  .galaxy-copy { padding: clamp(3rem,13vw,5.5rem) 1.25rem 2.75rem; text-align: left; }
+  .signal-label, .transmission { margin-inline: 0; }
+  .hero-actions { justify-content: flex-start; gap: .5rem .8rem; }
+  .transmission { font-size: clamp(4.875rem,19.5vw,7.5rem); }
   .atlas-body { width: calc(100% - 2.5rem); }
   .work-gallery { grid-template-columns: 1fr; gap: 1.75rem; }
   .work-print:nth-child(even) { margin-top: 0; }

@@ -1,7 +1,6 @@
 import { ContactSection } from "@/components/contact-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { HeroSection } from "@/components/hero-section";
-import { LoadingScreen } from "@/components/loading-screen";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 import { StackSection } from "@/components/stack-section";
@@ -9,11 +8,28 @@ import { StackSection } from "@/components/stack-section";
 export default function Home() {
   return (
     <main className="site-shell min-h-screen">
-      <LoadingScreen />
       <SiteHeader />
       <div className="page-content">
         <HeroSection />
         <div className="atlas-body">
+          <section
+            id="about"
+            aria-labelledby="about-heading"
+            className="about-intro"
+          >
+            <h2 id="about-heading">About me</h2>
+            <div className="about-copy">
+              <p className="about-lead">
+                A passionate <em>Full-stack Developer</em> with professional
+                experience in a software house.
+              </p>
+              <p className="about-detail">
+                Interested in software engineering, system architecture, AI, and
+                cloud computing, with a commitment to building scalable and
+                reliable software solutions.
+              </p>
+            </div>
+          </section>
           <ProjectsSection />
           <div className="profile-spread">
             <StackSection />

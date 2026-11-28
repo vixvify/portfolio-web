@@ -33,7 +33,7 @@ export function PageMotion() {
         observer.unobserve(element);
       }
     }, { threshold: 0.08 });
-    const elements = document.querySelectorAll<HTMLElement>(".section-heading, .stack-column, .experience-item, .contact-section, .projects-archive-hero");
+    const elements = document.querySelectorAll<HTMLElement>(".section-heading, .work-print, .stack-column, .experience-item, .contact-section, .projects-archive-hero");
     for (const element of elements) {
       if (!reduced.matches && element.getBoundingClientRect().top > window.innerHeight) {
         element.setAttribute("data-reveal", "");

@@ -84,8 +84,9 @@ export const projects: Project[] = [
     name: "D-Track",
     type: "Internal platform",
     image: "/d-track.png",
-    description: "Developed an internal system for KMUTT’s Finance Office.",
-    stack: ["Next.js", "Elysia"],
+    description:
+      "An internal work tracking and performance management system for KMUTT's Finance Office, featuring daily task tracking, performance evaluation, organizational management, and reporting.",
+    stack: ["Next.js", "Golang"],
     collaborators: [
       {
         username: "ParkPawapon",
@@ -120,26 +121,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Yoodee",
-    type: "Condo billing system",
-    image: "/coming-soon.png",
-    description:
-      "A condo billing management system for tracking resident charges, invoices, and payment records.",
-    stack: ["NestJS"],
-    collaborators: [
-      {
-        username: "ParkPawapon",
-        name: "ParkPawapon",
-        avatarUrl: "",
-      },
-      {
-        username: "aukabanana",
-        name: "aukabanana",
-        avatarUrl: "",
-      },
-    ],
-  },
-  {
     name: "ACS Website",
     type: "Department website",
     image: "/acs.png",
@@ -164,10 +145,6 @@ export const projects: Project[] = [
       },
     ],
   },
-];
-
-export const allProjects: Project[] = [
-  ...projects,
   {
     name: "Cinefind",
     type: "AI Recommendation System",
@@ -175,6 +152,30 @@ export const allProjects: Project[] = [
     description:
       "An AI-powered movie recommendation system that suggests movies based on user preferences using content-based filtering and TF-IDF.",
     stack: ["Next.js", "Python", "Scikit-learn"],
+  },
+];
+
+export const allProjects: Project[] = [
+  ...projects,
+  {
+    name: "Yoodee",
+    type: "Condo billing system",
+    image: "/coming-soon.png",
+    description:
+      "A condo billing management system for tracking resident charges, invoices, and payment records.",
+    stack: ["NestJS"],
+    collaborators: [
+      {
+        username: "ParkPawapon",
+        name: "ParkPawapon",
+        avatarUrl: "",
+      },
+      {
+        username: "aukabanana",
+        name: "aukabanana",
+        avatarUrl: "",
+      },
+    ],
   },
   {
     name: "Cipher Quest",
@@ -191,6 +192,21 @@ export const allProjects: Project[] = [
     description:
       "A code-sibling matching platform where students earn points and exchange clues to discover their paired senior.",
     stack: ["Next.js"],
+    collaborators: [
+      {
+        username: "Some1Names",
+        name: "Some1Names",
+        avatarUrl: "",
+      },
+    ],
+  },
+  {
+    name: "Glory",
+    type: "Movie Streaming Platform",
+    image: "/glory.png",
+    description:
+      "A full-stack Thai movie streaming platform featuring movie playback, category browsing, reviews, and personalized watchlists.",
+    stack: ["Next.js", "Elysia"],
     collaborators: [
       {
         username: "Some1Names",

@@ -12,7 +12,7 @@ export function SiteHeader() {
         {[
           { label: "Projects", href: "#projects" },
           { label: "Toolkit", href: "#stack" },
-          { label: "About", href: "#experience" },
+          { label: "About", href: "#about" },
           { label: "Contact", href: "#contact" },
         ].map((item) => (
           <a key={item.href} href={item.href} className="nav-link">
