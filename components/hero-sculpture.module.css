@@ -1,0 +1,80 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 78% 38%, #48236b55, transparent 46%),
+    linear-gradient(113deg, transparent 34%, #30215b52 55%, #70498336 61%, transparent 74%);
+}
+
+.system {
+  position: absolute;
+  width: min(77vw, 52rem);
+  aspect-ratio: 1;
+  left: 50%;
+  translate: -50% 0;
+  top: 32%;
+  transform: translateY(-50%) rotate(-23deg);
+}
+
+.planet {
+  position: absolute;
+  inset: 23%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 19%, transparent 16%, #4a346122 34%, #150d31c9 67%, #09081c 82%),
+    repeating-radial-gradient(ellipse 230% 80% at 38% -53%, #f6dafa 0%, #c6b7ef 1.8%, #9a88cb 3.1%, #968ed1 4%, #a1cee0 6.8%, #a594d5 9%, #e0b3db 11%, #cb91b8 12.3%, #edc2d8 14%);
+  box-shadow: inset 2px 2px 7px #fff2fd, inset -2px -2px 9px #887bb3, 0 0 24px #a780fa38, 0 0 85px #9548ff30;
+}
+
+.planet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(#1d114d55 .6px, transparent .9px) 0 0 / 3px 3px;
+}
+
+.rings {
+  position: absolute;
+  inset: 36% 2%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse closest-side,
+    transparent 0% 55%, #9372c288 56% 61%, #e3a9dd 62% 63%, #a691cb 64% 68%,
+    #5e527b 69% 70%, transparent 71% 74%, #b4adc9 75% 78%, #ebd6ff 79% 80%,
+    #998dbf 81% 85%, #6b6084 86% 88%, transparent 89% 92%, #a697bb 93% 94%, transparent 95% 100%);
+}
+.foreground { clip-path: inset(50% 0 0); }
+
+.moon {
+  position: absolute;
+  width: 6%;
+  aspect-ratio: 1;
+  right: 13%;
+  top: 23%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 25% 22%, #fff1fe, #c6a4dc 20%, #563f7c 49%, #161028 79%);
+}
+
+.flare {
+  position: absolute;
+  left: 55%;
+  top: 18%;
+  width: 18px;
+  aspect-ratio: 1;
+  background: #f8e2ff;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .system { animation: libration 12s ease-in-out infinite alternate; }
+  @keyframes libration {
+    to { transform: translateY(-48%) rotate(-19deg); }
+  }
+}
+
+@media (max-width: 767px) {
+  .system { width: min(112vw, 35rem); top: 29%; left: 50%; translate: -50% 0; }
+  .flare { left: 14%; top: 12%; }
+}

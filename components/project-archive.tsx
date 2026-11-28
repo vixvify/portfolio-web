@@ -11,7 +11,7 @@ export function ProjectArchive() {
   const visible = allProjects.filter((project) => filter === "All" || project.stack.includes(filter));
 
   return (
-    <>
+    <div className="archive-catalog">
       <div className="archive-toolbar">
         <div className="archive-filters" role="group" aria-label="Filter projects by technology">
           {filters.map((item) => (
@@ -20,7 +20,7 @@ export function ProjectArchive() {
             </button>
           ))}
         </div>
-        <p className="archive-results" aria-live="polite">{visible.length} projects</p>
+        <p className="archive-results" aria-live="polite">{visible.length} {visible.length === 1 ? "project" : "projects"}</p>
       </div>
       <section className="projects-archive-grid" aria-label="Projects">
         {visible.map((project) => (
@@ -38,6 +38,6 @@ export function ProjectArchive() {
           </article>
         ))}
       </section>
-    </>
+    </div>
   );
 }
