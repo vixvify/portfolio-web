@@ -8,6 +8,9 @@ export type Project = {
   name: string;
   type: string;
   image: string;
+  previewVideo?: string;
+  previewDescription?: string;
+  previewCaptions?: string;
   description: string;
   stack: string[];
   collaborators?: ProjectCollaborator[];
@@ -107,6 +110,8 @@ export const projects: Project[] = [
     description:
       "A location-guessing game where players explore KMUTT by identifying campus locations from photos.",
     stack: ["Next.js"],
+    previewVideo: "/previews/bmg.mp4",
+    previewDescription: "Guess where each photo was taken on the KMUTT campus.",
     collaborators: [
       {
         username: "Auntonin",
@@ -181,9 +186,11 @@ export const allProjects: Project[] = [
     name: "Cipher Quest",
     type: "Desktop Game",
     image: "/cipher.png",
+    previewVideo: "/previews/cipher.mp4",
+    previewDescription: "Solve puzzles in cryptography, Linux, and SQL.",
     description:
       "An interactive cybersecurity puzzle game featuring challenges in cryptography, Linux commands, and SQL, designed to promote learning through gameplay.",
-    stack: ["Java", "JavaFX", "Maven"],
+    stack: ["Java"],
   },
   {
     name: "Pirahus",
@@ -220,6 +227,8 @@ export const allProjects: Project[] = [
     type: "Web simulation",
     image: "/bangkok planetarium.png",
     description: "A web-based simulation of Bangkok Planetarium.",
+    previewVideo: "/previews/planet.mp4",
+    previewDescription: "Explore Bangkok’s planetarium in a browser-based simulation.",
     stack: ["Next.js"],
   },
   {

@@ -100,7 +100,6 @@ summary:focus-visible {
   z-index: 10;
 }
 .brand-mark,
-.header-status,
 .nav-link {
   display: flex;
   align-items: center;
@@ -139,11 +138,6 @@ summary:focus-visible {
 .nav-link:focus-visible {
   color: var(--signal);
 }
-.header-status {
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-.status-dot,
 .current-badge i {
   display: inline-block;
   width: 0.4rem;
@@ -448,6 +442,7 @@ summary:focus-visible {
   color: var(--pink);
 }
 .print-caption details p,
+.preview-description,
 .projects-archive-card-body p {
   margin-block: 0.45rem;
   color: var(--muted);
@@ -697,7 +692,7 @@ summary:focus-visible {
     height: auto;
     flex-direction: row;
     align-items: center;
-    padding: 0.85rem 1.25rem;
+    padding: 0;
     border: 0;
   }
   .site-navigation {

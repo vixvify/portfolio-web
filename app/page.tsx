@@ -1,6 +1,7 @@
 import { ContactSection } from "@/components/contact-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { HeroSection } from "@/components/hero-section";
+import { LivePreviewSection } from "@/components/live-preview-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 import { StackSection } from "@/components/stack-section";
@@ -20,8 +21,8 @@ export default function Home() {
             <h2 id="about-heading">About me</h2>
             <div className="about-copy">
               <p className="about-lead">
-                A passionate <em>Full-stack Developer</em> with professional
-                experience in a software house.
+                A passionate <em>Full-stack Developer</em> with hands-on
+                experience in professional software development.
               </p>
               <p className="about-detail">
                 Interested in software engineering, system architecture, AI, and
@@ -31,6 +32,7 @@ export default function Home() {
             </div>
           </section>
           <ProjectsSection />
+          <LivePreviewSection />
           <div className="profile-spread">
             <StackSection />
             <ExperienceSection />
