@@ -1,47 +1,47 @@
 import Image from "next/image";
+import styles from "./intro.module.css";
 import Link from "next/link";
 import { contacts, profilePhoto } from "@/data/portfolio";
-import { HeroSculpture } from "./hero-sculpture";
 
 export function HeroSection() {
   const github = contacts.find((contact) => contact.label === "GitHub");
   return (
-    <section id="top" className="galaxy-hero">
-      <HeroSculpture />
-      <div className="galaxy-copy">
-        <p className="signal-label">Full stack developer</p>
-        <div className="hero-identity">
-          <h1 className="transmission">
-            Vixvify<span aria-hidden="true">Vixvify</span>
-          </h1>
-          <div className="profile-photo">
-            {profilePhoto ? (
-              <Image
-                src={profilePhoto}
-                alt="Portrait of Vixvify"
-                fill
-                sizes="(max-width: 767px) 88px, 206px"
-                quality={100}
-                unoptimized
-                priority
-              />
-            ) : (
-              <span aria-hidden="true">V</span>
-            )}
+    <section id="top" className={styles["galaxy-hero"]}>
+      <div className={styles["galaxy-copy"]}>
+        <div className={styles["hero-identity"]}>
+          <div>
+            <h1 className={styles["transmission"]}>Vixvify</h1>
+            <p className={styles["hero-role"]}>Full-stack developer</p>
+            <p className={styles["galaxy-bio"]}>
+              Applied Computer Science · KMUTT
+              <br />
+              Bangkok, Thailand
+            </p>
+          </div>
+          <div className={styles["portrait-frame"]}>
+            <div className={styles["profile-photo"]}>
+              {profilePhoto ? (
+                <Image
+                  src={profilePhoto}
+                  alt="Portrait of Vixvify"
+                  fill
+                  sizes="(max-width: 767px) clamp(64px, 23vw, 104px), clamp(128px, 15vw, 200px)"
+                  unoptimized
+                  preload
+                />
+              ) : (
+                <span aria-hidden="true">V</span>
+              )}
+            </div>
           </div>
         </div>
-        <p className="galaxy-bio">
-          Applied Computer Science · KMUTT
-          <br />
-          Bangkok, Thailand
-        </p>
-        <div className="hero-actions">
-          <a href="#projects" className="button button-primary">
+        <div className={styles["hero-actions"]}>
+          <a href="#projects" className={`button ${styles["primary-action"]}`}>
             Selected work <span aria-hidden="true">↓</span>
           </a>
           {github && (
             <a
-              className="button github-profile"
+              className={`button ${styles["github-profile"]}`}
               href={github.href}
               target="_blank"
               rel="noreferrer"

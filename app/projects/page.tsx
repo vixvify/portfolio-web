@@ -6,7 +6,6 @@ export default function ProjectsPage() {
     <main className="projects-archive">
       <div className="projects-archive-shell">
         <header className="projects-archive-header">
-          <Link href="/" className="brand-mark"><span className="brand-symbol">V</span><span>vixvify</span></Link>
           <Link href="/" className="projects-archive-back">Back to home <span aria-hidden="true">↗</span></Link>
         </header>
         <section className="projects-archive-hero">

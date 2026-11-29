@@ -223,12 +223,21 @@ export const allProjects: Project[] = [
     ],
   },
   {
+    name: "Launchyard",
+    type: "Developer Productivity Tool",
+    image: "/lyd.png",
+    description:
+      "A local-first desktop application for managing development projects, controlling services, monitoring processes, and viewing real-time logs from a unified workspace.",
+    stack: ["Tauri", "Rust"],
+  },
+  {
     name: "Bangkok Planetarium",
     type: "Web simulation",
     image: "/bangkok planetarium.png",
     description: "A web-based simulation of Bangkok Planetarium.",
     previewVideo: "/previews/planet.mp4",
-    previewDescription: "Explore Bangkok’s planetarium in a browser-based simulation.",
+    previewDescription:
+      "Explore Bangkok’s planetarium in a browser-based simulation.",
     stack: ["Next.js"],
   },
   {

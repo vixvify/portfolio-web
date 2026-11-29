@@ -1,3 +1,4 @@
+import styles from "@/components/intro.module.css";
 import { ContactSection } from "@/components/contact-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { HeroSection } from "@/components/hero-section";
@@ -16,15 +17,15 @@ export default function Home() {
           <section
             id="about"
             aria-labelledby="about-heading"
-            className="about-intro"
+            className={styles["about-intro"]}
           >
             <h2 id="about-heading">About me</h2>
-            <div className="about-copy">
-              <p className="about-lead">
+            <div className={styles["about-copy"]}>
+              <p className={styles["about-lead"]}>
                 A passionate <em>Full-stack Developer</em> with hands-on
                 experience in professional software development.
               </p>
-              <p className="about-detail">
+              <p className={styles["about-detail"]}>
                 Interested in software engineering, system architecture, AI, and
                 cloud computing, with a commitment to building scalable and
                 reliable software solutions.
