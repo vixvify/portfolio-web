@@ -1,0 +1,153 @@
+.galaxy-hero {
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 78% 22%, #153348 0%, #0b1723 32%, transparent 68%);
+}
+.galaxy-copy {
+  width: min(100% - clamp(2.5rem, 8vw, 9rem), 80rem);
+  margin-inline: auto;
+  padding-block: clamp(4.5rem, 10vw, 9rem) clamp(4rem, 7vw, 6rem);
+}
+
+.hero-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 5vw, 5rem);
+  max-width: 56rem;
+}
+.portrait-frame {
+  padding: clamp(0.4rem, 1vw, 0.9rem);
+  border: 1px solid #9be7f04a;
+  border-radius: 50%;
+  background: #9be7f00a;
+}
+.profile-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(8rem, 15vw, 12.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--signal);
+  font: 700 1.5rem var(--mono);
+}
+
+.profile-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+.transmission {
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.96;
+  letter-spacing: -0.075em;
+  font-weight: 800;
+}
+.hero-role {
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 550;
+}
+.galaxy-bio {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.35rem;
+}
+
+.primary-action {
+  padding-inline: 0.9rem;
+  background: var(--signal);
+  color: #101922;
+  border-radius: 0.35rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .galaxy-copy {
+    animation: intro-arrive 0.42s ease-out both;
+  }
+  @keyframes intro-arrive {
+    from { opacity: 0.76; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.github-profile {
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  padding-inline: 0.85rem;
+}
+.github-profile:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+.about-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 3rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
+.about-intro h2 {
+  color: var(--muted);
+  font: 0.75rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.about-copy {
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+.about-lead {
+  max-width: 36ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.8vw, 2.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.about-detail {
+  max-width: 59ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
+  line-height: 1.65;
+}
+
+@media (max-width: 767px) {
+  .galaxy-copy {
+    width: calc(100% - 2.5rem);
+  }
+  .hero-actions {
+    gap: 0.35rem 0.65rem;
+  }
+  .hero-actions a {
+    min-height: 44px;
+    gap: 0.4rem;
+  }
+  .hero-identity {
+    gap: 0.65rem;
+  }
+  .profile-photo {
+    width: clamp(4rem, 23vw, 6.5rem);
+  }
+  .transmission {
+    font-size: clamp(3rem, 16.5vw, 7rem);
+  }
+}
