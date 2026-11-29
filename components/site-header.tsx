@@ -13,10 +13,6 @@ export function SiteHeader() {
           </a>
         ))}
       </nav>
-      <div className="header-status">
-        <span className="status-dot" />
-        <span>Open to work</span>
-      </div>
     </header>
   );
 }
