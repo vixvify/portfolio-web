@@ -1,12 +1,14 @@
 import { experience } from "@/data/portfolio";
+import { PixelMark } from "./pixel-mark";
 
 export function ExperienceSection() {
   return (
     <section id="experience" className="section-block">
       <div className="section-heading">
-        <div>
-          <h2>Experience<span className="heading-dot">.</span></h2>
-        </div>
+        <h2 className="pixel-heading">
+          <PixelMark name="flag" />
+          <span>Experience<span className="heading-dot">.</span></span>
+        </h2>
       </div>
 
       <div className="experience-list">
@@ -20,7 +22,7 @@ export function ExperienceSection() {
             <div className="experience-content">
               <div>
                 <div className="mb-2 flex flex-wrap items-center gap-3">
-                  <h3 className="text-xl font-black tracking-tight text-white sm:text-2xl">{item.role}</h3>
+                  <h3 className="text-xl font-black tracking-tight sm:text-2xl">{item.role}</h3>
                   {item.current && <span className="current-badge"><i /> now</span>}
                 </div>
                 <p className="text-sm font-medium text-[var(--muted)]">{item.company}</p>

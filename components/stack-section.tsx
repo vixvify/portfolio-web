@@ -1,13 +1,15 @@
 import { backend, database, frontend, infrastructure, tools } from "@/data/portfolio";
 import { SkillGroup } from "./skill-group";
+import { PixelMark } from "./pixel-mark";
 
 export function StackSection() {
   return (
     <section id="stack" className="section-block">
       <div className="section-heading">
-        <div>
-          <h2>Toolkit<span className="heading-dot">.</span></h2>
-        </div>
+        <h2 className="pixel-heading">
+          <PixelMark name="chip" />
+          <span>Toolkit<span className="heading-dot">.</span></span>
+        </h2>
       </div>
       <div className="stack-grid">
         <div className="stack-column">

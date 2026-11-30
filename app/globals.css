@@ -201,6 +201,29 @@ summary:focus-visible {
 .section-heading h2 {
   font-size: clamp(2rem, 4.5vw, 5rem);
 }
+.pixel-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1.4vw, 1.2rem);
+}
+.pixel-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 7em;
+  height: 7em;
+  font-size: clamp(3px, 0.55vw, 6px);
+  color: var(--signal);
+}
+.pixel-mark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  box-shadow: var(--pixels);
+}
 .heading-dot {
   color: var(--signal);
   font-style: normal;
@@ -279,6 +302,9 @@ summary:focus-visible {
 }
 .live-preview .heading-dot {
   color: inherit;
+}
+.live-preview .pixel-mark {
+  color: var(--paper);
 }
 .live-preview .work-print {
   background: var(--paper);
@@ -369,7 +395,7 @@ summary:focus-visible {
 .contact-invitation em {
   font-style: normal;
 }
-.contact-big-arrow {
+.contact-icon {
   display: grid;
   place-items: center;
   flex: none;
@@ -377,7 +403,9 @@ summary:focus-visible {
   aspect-ratio: 1;
   background: var(--accent);
   color: var(--ink);
-  font-size: clamp(1.4rem, 4vw, 3rem);
+}
+.contact-icon .pixel-mark {
+  color: inherit;
 }
 .contact-links {
   display: flex;
