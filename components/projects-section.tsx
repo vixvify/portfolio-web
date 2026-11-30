@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/portfolio";
+import { PixelMark } from "./pixel-mark";
 
 function getGithubAvatarUrl(username: string) {
   return `https://github.com/${username}.png`;
@@ -39,7 +40,10 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="section-block">
       <div className="section-heading">
-        <h2>Selected work<span className="heading-dot">.</span></h2>
+        <h2 className="pixel-heading">
+          <PixelMark name="folder" />
+          <span>Selected work<span className="heading-dot">.</span></span>
+        </h2>
         <Link href="/projects" className="collection-link">
           See all projects <span aria-hidden="true">&#x2197;&#xfe0e;</span>
         </Link>

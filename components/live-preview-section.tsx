@@ -1,5 +1,6 @@
 import { allProjects, type Project } from "@/data/portfolio";
 import { PreviewVideo } from "./preview-video";
+import { PixelMark } from "./pixel-mark";
 
 const previewProjects = allProjects.filter(
   (project): project is Project & { previewVideo: string } =>
@@ -12,7 +13,10 @@ export function LivePreviewSection() {
   return (
     <section id="live-preview" aria-labelledby="live-preview-heading" className="live-preview">
       <div className="section-heading">
-        <h2 id="live-preview-heading">Live preview<span className="heading-dot">.</span></h2>
+        <h2 id="live-preview-heading" className="pixel-heading">
+          <PixelMark name="film" />
+          <span>Live preview<span className="heading-dot">.</span></span>
+        </h2>
       </div>
       <div className="work-gallery">
         {previewProjects.map((project) => (

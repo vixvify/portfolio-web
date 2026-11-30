@@ -1,4 +1,5 @@
 import { contacts } from "@/data/portfolio";
+import { PixelMark } from "./pixel-mark";
 
 export function ContactSection() {
   return (
@@ -6,7 +7,7 @@ export function ContactSection() {
 
       <a href="mailto:asnaweeezor@gmail.com" className="contact-invitation">
         <h2>Let&apos;s <em>talk.</em></h2>
-        <span className="contact-big-arrow" aria-hidden="true">↗</span>
+        <span className="contact-icon" aria-hidden="true"><PixelMark name="mail" /></span>
       </a>
       <div className="contact-bottom">
         <p>Bangkok, Thailand</p>
