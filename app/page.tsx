@@ -20,7 +20,7 @@ export default function Home() {
             className={styles["about-intro"]}
           >
             <h2 id="about-heading">About me</h2>
-            <div className={styles["about-copy"]}>
+            <div>
               <p className={styles["about-lead"]}>
                 A passionate <em>Full-stack Developer</em> with hands-on
                 experience in professional software development.
