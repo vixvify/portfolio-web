@@ -10,7 +10,7 @@ export function LivePreviewSection() {
   if (previewProjects.length === 0) return null;
 
   return (
-    <section id="live-preview" aria-labelledby="live-preview-heading" className="section-block">
+    <section id="live-preview" aria-labelledby="live-preview-heading" className="live-preview">
       <div className="section-heading">
         <h2 id="live-preview-heading">Live preview<span className="heading-dot">.</span></h2>
       </div>

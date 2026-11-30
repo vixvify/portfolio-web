@@ -40,7 +40,9 @@ export function ProjectsSection() {
     <section id="projects" className="section-block">
       <div className="section-heading">
         <h2>Selected work<span className="heading-dot">.</span></h2>
-        <Link href="/projects" className="collection-link">See all projects ↗</Link>
+        <Link href="/projects" className="collection-link">
+          See all projects <span aria-hidden="true">&#x2197;&#xfe0e;</span>
+        </Link>
       </div>
       <div className="work-gallery">
         {projects.map((project, index) => (

@@ -1,34 +1,77 @@
-.galaxy-hero {
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse at 78% 22%, #153348 0%, #0b1723 32%, transparent 68%);
+.hero {
+  --edge: #a5a79b;
+  color: var(--ink);
+  border-bottom: 4px solid var(--accent);
+  background: var(--paper);
 }
-.galaxy-copy {
+.hero-copy {
   width: min(100% - clamp(2.5rem, 8vw, 9rem), 80rem);
   margin-inline: auto;
-  padding-block: clamp(4.5rem, 10vw, 9rem) clamp(4rem, 7vw, 6rem);
-}
-
-.hero-identity {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(1rem, 5vw, 5rem);
-  max-width: 56rem;
+  align-items: start;
+  gap: 1.65rem clamp(1rem, 4vw, 4rem);
+  padding-block: clamp(4.5rem, 8.5vw, 8rem) clamp(4rem, 7vw, 6rem);
+}
+.hero-name {
+  align-self: end;
 }
 .portrait-frame {
-  padding: clamp(0.4rem, 1vw, 0.9rem);
-  border: 1px solid #9be7f04a;
-  border-radius: 50%;
-  background: #9be7f00a;
+  --step: clamp(6px, 1vw, 12px);
+  --corner: calc(var(--step) * 2);
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: clamp(13rem, 28vw, 25rem);
+  aspect-ratio: 5 / 4;
+  background: var(--accent);
+  clip-path: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) var(--step), calc(100% - var(--step)) var(--step),
+    calc(100% - var(--step)) var(--corner), 100% var(--corner),
+    100% calc(100% - var(--corner)), calc(100% - var(--step)) calc(100% - var(--corner)),
+    calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--corner)) calc(100% - var(--step)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    var(--corner) calc(100% - var(--step)), var(--step) calc(100% - var(--step)),
+    var(--step) calc(100% - var(--corner)), 0 calc(100% - var(--corner)),
+    0 var(--corner), var(--step) var(--corner),
+    var(--step) var(--step), var(--corner) var(--step)
+  );
+}
+.portrait-frame::before,
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--step) * 6);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%)
+    0 0 / calc(var(--step) * 2) calc(var(--step) * 2);
+  clip-path: polygon(0 0, 100% 0, 100% 33.33%, 66.67% 33.33%, 66.67% 66.67%, 33.33% 66.67%, 33.33% 100%, 0 100%);
+}
+.portrait-frame::before {
+  top: var(--corner);
+  left: var(--corner);
+  color: var(--accent-ink);
+}
+.portrait-frame::after {
+  right: var(--corner);
+  bottom: var(--corner);
+  color: var(--paper);
+  rotate: 180deg;
 }
 .profile-photo {
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(8rem, 15vw, 12.5rem);
+  width: clamp(8rem, 19vw, 15rem);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
+  outline: 3px solid var(--ink);
   background: var(--surface);
   color: var(--signal);
   font: 700 1.5rem var(--mono);
@@ -44,7 +87,7 @@
   object-fit: cover;
   object-position: center;
 }
-.transmission {
+.hero-title {
   font-size: clamp(4rem, 10vw, 9rem);
   line-height: 0.96;
   letter-spacing: -0.075em;
@@ -55,30 +98,49 @@
   font-size: clamp(1rem, 2vw, 1.45rem);
   font-weight: 550;
 }
-.galaxy-bio {
+.hero-bio {
   margin-top: 0.55rem;
-  color: var(--muted);
+  color: var(--ink-muted);
   font-size: 0.85rem;
   line-height: 1.6;
 }
 .hero-actions {
+  grid-column: 1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-top: 1.35rem;
+  gap: 0.55rem;
 }
-
-.primary-action {
-  padding-inline: 0.9rem;
-  background: var(--signal);
-  color: #101922;
-  border-radius: 0.35rem;
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding-inline: 0.85rem;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  font-size: 0.8rem;
+}
+.hero-actions .primary-action {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
   font-weight: 650;
+}
+.hero-actions .primary-action:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.hero-actions .secondary-action:hover {
+  border-color: var(--ink);
+  background: var(--accent);
+}
+.hero-actions a:focus-visible {
+  outline-color: var(--ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .galaxy-copy {
+  .hero-copy {
     animation: intro-arrive 0.42s ease-out both;
   }
   @keyframes intro-arrive {
@@ -87,32 +149,33 @@
   }
 }
 
-.github-profile {
-  border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  padding-inline: 0.85rem;
-}
-.github-profile:hover {
-  border-color: var(--signal);
-  color: var(--signal);
-}
 .about-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.24fr) minmax(0, 1fr);
+  align-items: start;
   gap: 1rem 3rem;
-  padding-block: clamp(2rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--line);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
 }
 .about-intro h2 {
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--accent-text);
   font: 0.75rem var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.about-copy {
-  flex: 1 1 26rem;
-  min-width: 0;
+.about-intro h2::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: currentColor;
+  box-shadow: 5px 0 #9c4851, 0 5px #9c4851;
 }
 .about-lead {
   max-width: 36ch;
@@ -131,23 +194,36 @@
 }
 
 @media (max-width: 767px) {
-  .galaxy-copy {
+  .hero-copy {
     width: calc(100% - 2.5rem);
+    column-gap: 0.65rem;
   }
   .hero-actions {
+    grid-column: 1 / -1;
     gap: 0.35rem 0.65rem;
   }
   .hero-actions a {
-    min-height: 44px;
     gap: 0.4rem;
+    padding-inline: 0.65rem;
   }
-  .hero-identity {
-    gap: 0.65rem;
+  .portrait-frame {
+    --step: 4px;
+    grid-row: 1;
+    width: clamp(5rem, 27vw, 7.75rem);
+    aspect-ratio: 1;
+  }
+  .portrait-frame::before,
+  .portrait-frame::after {
+    width: calc(var(--step) * 3);
+    clip-path: none;
   }
   .profile-photo {
     width: clamp(4rem, 23vw, 6.5rem);
   }
-  .transmission {
+  .hero-title {
     font-size: clamp(3rem, 16.5vw, 7rem);
+  }
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
