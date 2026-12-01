@@ -181,7 +181,6 @@ summary:focus-visible {
 }
 .work-band {
   --bg: #eee4d6;
-  --surface: #f7f0e6;
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(3.75rem, 6vw, 6rem);
@@ -260,6 +259,10 @@ summary:focus-visible {
   min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
+}
+.work-band .work-print {
+  border-color: #b6a696;
+  box-shadow: 0 2px 0 rgb(32 32 32 / 8%);
 }
 .work-cover,
 .projects-archive-card-media {
