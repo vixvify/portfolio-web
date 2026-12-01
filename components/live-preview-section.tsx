@@ -17,6 +17,9 @@ export function LivePreviewSection() {
           <PixelMark name="film" />
           <span>Live preview<span className="heading-dot">.</span></span>
         </h2>
+        <span className="preview-stamp" aria-hidden="true">
+          <PixelMark name="play" />
+        </span>
       </div>
       <div className="work-gallery">
         {previewProjects.map((project) => (

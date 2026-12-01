@@ -306,6 +306,12 @@ summary:focus-visible {
 .live-preview .pixel-mark {
   color: var(--paper);
 }
+.preview-stamp {
+  display: inline-flex;
+}
+.preview-stamp .pixel-mark {
+  font-size: clamp(3px, 0.4vw, 5px);
+}
 .live-preview .work-print {
   background: var(--paper);
 }
@@ -434,12 +440,9 @@ summary:focus-visible {
 }
 
 .projects-archive {
-  --line: #c2c3b8;
-  --muted: var(--ink-muted);
-  --signal: var(--accent-ink);
   min-height: 100svh;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--paper);
 }
 .projects-archive-shell {
   width: min(100% - clamp(2.5rem, 8vw, 9rem), 82rem);
@@ -451,26 +454,42 @@ summary:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 .projects-archive-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   margin-top: 1rem;
   padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--ink);
-  color: var(--paper);
-  --signal: var(--accent-text);
+  border-bottom: 4px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  --signal: var(--accent-ink);
+}
+.projects-archive-hero-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
 }
 .projects-archive-hero h1 {
   font-size: clamp(3.8rem, 10vw, 10rem);
 }
-.projects-archive-hero::before {
-  content: "";
+.archive-stamp {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 13vw, 11rem);
+  aspect-ratio: 5 / 4;
+  background: var(--accent);
+  clip-path: polygon(8% 0, 100% 0, 100% 90%, 92% 90%, 92% 100%, 0 100%, 0 10%, 8% 10%);
+}
+.archive-stamp .pixel-mark:first-child {
+  font-size: clamp(3px, 1vw, 12px);
+  color: var(--ink);
+}
+.archive-stamp .pixel-mark:last-child {
   position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: clamp(3rem, 21vw, 16rem);
-  background: repeating-conic-gradient(var(--accent) 0 25%, transparent 0 50%) 0 0 / 32px 32px;
-  clip-path: polygon(40% 0, 100% 0, 100% 100%, 0 100%, 0 65%, 20% 65%, 20% 32%, 40% 32%);
+  top: 10%;
+  right: 9%;
+  font-size: clamp(1.5px, 0.35vw, 4px);
+  color: var(--paper);
 }
 .archive-toolbar {
   display: flex;
@@ -498,21 +517,26 @@ summary:focus-visible {
 }
 .archive-filters button:hover,
 .archive-filters button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--accent);
-  color: var(--ink);
+  border-color: var(--accent-text);
+  background: #b32f42;
+  color: var(--paper);
 }
 .archive-results {
   font: 0.68rem var(--mono);
   color: var(--muted);
+}
+.projects-archive-grid {
+  display: grid;
+  gap: 0.7rem;
 }
 .projects-archive-card {
   display: grid;
   grid-template-columns: minmax(0, 25%) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 2.6vw, 2.5rem);
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--line);
+  padding: clamp(0.7rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 .projects-archive-card-tags {
   display: flex;
@@ -575,7 +599,10 @@ summary:focus-visible {
     margin-top: 0;
   }
   .projects-archive-hero h1 {
-    font-size: clamp(2.75rem, 13vw, 4.75rem);
+    font-size: clamp(2.3rem, 11vw, 4.75rem);
+  }
+  .projects-archive-hero {
+    padding-inline: clamp(0.9rem, 4vw, 1.5rem);
   }
   .projects-archive-card {
     grid-template-columns: minmax(5rem, 26%) 1fr;
