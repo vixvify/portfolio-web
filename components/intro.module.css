@@ -1,8 +1,6 @@
 .hero {
-  --edge: #a5a79b;
-  color: var(--ink);
-  border-bottom: 4px solid var(--accent);
-  background: var(--paper);
+  background: var(--bg);
+  color: var(--fg);
 }
 .hero-copy {
   width: min(100% - clamp(2.5rem, 8vw, 9rem), 80rem);
@@ -27,7 +25,7 @@
   place-items: center;
   width: clamp(13rem, 28vw, 25rem);
   aspect-ratio: 5 / 4;
-  background: var(--accent);
+  background: var(--paper);
   clip-path: polygon(
     var(--corner) 0, calc(100% - var(--corner)) 0,
     calc(100% - var(--corner)) var(--step), calc(100% - var(--step)) var(--step),
@@ -60,7 +58,7 @@
 .portrait-frame::after {
   right: var(--corner);
   bottom: var(--corner);
-  color: var(--paper);
+  color: var(--accent);
   rotate: 180deg;
 }
 .profile-photo {
@@ -100,7 +98,7 @@
 }
 .hero-bio {
   margin-top: 0.55rem;
-  color: var(--ink-muted);
+  color: var(--muted);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -117,26 +115,22 @@
   gap: 0.55rem;
   min-height: 44px;
   padding-inline: 0.85rem;
-  border: 1px solid var(--edge);
+  border: 1px solid var(--line);
   border-radius: 0;
   font-size: 0.8rem;
 }
 .hero-actions .primary-action {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--paper);
   font-weight: 650;
 }
 .hero-actions .primary-action:hover {
-  background: var(--accent);
-  color: var(--ink);
+  border-color: var(--accent-text);
 }
 .hero-actions .secondary-action:hover {
-  border-color: var(--ink);
-  background: var(--accent);
-}
-.hero-actions a:focus-visible {
-  outline-color: var(--ink);
+  border-color: var(--signal);
+  color: var(--signal);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -154,17 +148,14 @@
   grid-template-columns: minmax(7rem, 0.24fr) minmax(0, 1fr);
   align-items: start;
   gap: 1rem 3rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  margin-top: clamp(1rem, 3vw, 2.5rem);
-  border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--accent);
-  background: var(--surface);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--line);
 }
 .about-intro h2 {
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  color: var(--accent-text);
+  color: var(--signal);
   font: 0.75rem var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.1em;
