@@ -14,26 +14,30 @@ export default function Home() {
       <SiteHeader />
       <div className="page-content">
         <HeroSection />
+        <div className="work-band">
+          <div className="atlas-body">
+            <section
+              id="about"
+              aria-labelledby="about-heading"
+              className={styles["about-intro"]}
+            >
+              <h2 id="about-heading"><PixelMark name="spark" />About me</h2>
+              <div>
+                <p className={styles["about-lead"]}>
+                  A passionate <em>Full-stack Developer</em> with hands-on
+                  experience in professional software development.
+                </p>
+                <p className={styles["about-detail"]}>
+                  Interested in software engineering, system architecture, AI, and
+                  cloud computing, with a commitment to building scalable and
+                  reliable software solutions.
+                </p>
+              </div>
+            </section>
+            <ProjectsSection />
+          </div>
+        </div>
         <div className="atlas-body">
-          <section
-            id="about"
-            aria-labelledby="about-heading"
-            className={styles["about-intro"]}
-          >
-            <h2 id="about-heading"><PixelMark name="spark" />About me</h2>
-            <div>
-              <p className={styles["about-lead"]}>
-                A passionate <em>Full-stack Developer</em> with hands-on
-                experience in professional software development.
-              </p>
-              <p className={styles["about-detail"]}>
-                Interested in software engineering, system architecture, AI, and
-                cloud computing, with a commitment to building scalable and
-                reliable software solutions.
-              </p>
-            </div>
-          </section>
-          <ProjectsSection />
           <LivePreviewSection />
           <div className="profile-spread">
             <StackSection />

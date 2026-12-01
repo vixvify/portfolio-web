@@ -13,7 +13,7 @@ function Collaborators({ index }: { index: number }) {
 
   return (
     <div className="mt-5 flex items-center gap-3">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/65">With</span>
+      <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--muted)]">With</span>
       <div className="flex -space-x-2">
         {project.collaborators.map((collaborator) => {
           const name = collaborator.name ?? collaborator.username;

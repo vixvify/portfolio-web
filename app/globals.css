@@ -5,8 +5,10 @@
   --accent: #e6535e;
   --accent-text: #f08288;
   --accent-ink: #6e1927;
+  --accent-fill: #b32f42;
   --ink: #211b1a;
   --ink-muted: #544846;
+  --paper-line: #b9aca1;
   --bg: #1b1717;
   --nav-bg: #161313;
   --fg: var(--paper);
@@ -150,7 +152,7 @@ summary:focus-visible {
 .collection-link {
   min-height: 44px;
   padding: 0.55rem 0.9rem;
-  background: #b32f42;
+  background: var(--accent-fill);
   color: var(--paper);
   font-weight: 650;
 }
@@ -176,6 +178,19 @@ summary:focus-visible {
 .atlas-body {
   width: min(100% - clamp(2.5rem, 8vw, 9rem), 80rem);
   margin: auto;
+}
+.work-band,
+.archive-toolbar {
+  --fg: var(--ink);
+  --muted: var(--ink-muted);
+  --line: var(--paper-line);
+  --signal: var(--accent-ink);
+  background: var(--paper);
+  color: var(--fg);
+}
+.work-band {
+  --surface: var(--paper);
+  padding-bottom: clamp(3.75rem, 6vw, 6rem);
 }
 .section-block {
   padding-top: clamp(3.75rem, 6vw, 6rem);
@@ -289,31 +304,13 @@ summary:focus-visible {
 }
 
 .live-preview {
-  --muted: var(--ink-muted);
-  --line: #943e48;
-  --signal: var(--accent-ink);
-  margin-top: clamp(3.75rem, 6vw, 6rem);
-  padding: clamp(1rem, 3vw, 2.5rem);
-  background: var(--accent);
-  color: var(--ink);
-}
-.live-preview .section-heading h2 {
-  color: var(--paper);
-}
-.live-preview .heading-dot {
-  color: inherit;
-}
-.live-preview .pixel-mark {
-  color: var(--paper);
+  padding-top: clamp(3.75rem, 6vw, 6rem);
 }
 .preview-stamp {
   display: inline-flex;
 }
 .preview-stamp .pixel-mark {
   font-size: clamp(3px, 0.4vw, 5px);
-}
-.live-preview .work-print {
-  background: var(--paper);
 }
 .live-preview .print-caption h3 {
   font-size: clamp(1.1rem, 1.9vw, 1.8rem);
@@ -378,12 +375,11 @@ summary:focus-visible {
 .contact-section {
   margin-block: 4rem 0;
   padding: clamp(1.5rem, 4vw, 4rem);
-  --line: #b7b8a9;
-  --muted: var(--ink-muted);
-  --signal: var(--accent-ink);
-  border-top: 4px solid var(--accent);
-  background: var(--paper);
-  color: var(--ink);
+  --line: var(--accent-text);
+  --muted: var(--paper);
+  --signal: var(--paper);
+  background: var(--accent-fill);
+  color: var(--paper);
 }
 .contact-invitation,
 .contact-bottom,
@@ -407,8 +403,8 @@ summary:focus-visible {
   flex: none;
   width: clamp(2.5rem, 7vw, 5.5rem);
   aspect-ratio: 1;
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--accent-ink);
 }
 .contact-icon .pixel-mark {
   color: inherit;
@@ -453,13 +449,11 @@ summary:focus-visible {
   padding-block: 1rem;
   border-bottom: 1px solid var(--line);
 }
+.projects-archive-back:hover {
+  color: var(--signal);
+}
 .projects-archive-hero {
-  margin-top: 1rem;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  border-bottom: 4px solid var(--accent);
-  background: var(--paper);
-  color: var(--ink);
-  --signal: var(--accent-ink);
+  padding-block: clamp(2rem, 6vw, 5rem);
 }
 .projects-archive-hero-grid {
   display: flex;
@@ -477,19 +471,19 @@ summary:focus-visible {
   place-items: center;
   width: clamp(3.25rem, 13vw, 11rem);
   aspect-ratio: 5 / 4;
-  background: var(--accent);
+  background: var(--paper);
   clip-path: polygon(8% 0, 100% 0, 100% 90%, 92% 90%, 92% 100%, 0 100%, 0 10%, 8% 10%);
 }
 .archive-stamp .pixel-mark:first-child {
   font-size: clamp(3px, 1vw, 12px);
-  color: var(--ink);
+  color: var(--accent-ink);
 }
 .archive-stamp .pixel-mark:last-child {
   position: absolute;
   top: 10%;
   right: 9%;
   font-size: clamp(1.5px, 0.35vw, 4px);
-  color: var(--paper);
+  color: var(--accent-ink);
 }
 .archive-toolbar {
   display: flex;
@@ -497,7 +491,7 @@ summary:focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-block: 1.25rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
 }
 .archive-filters {
   display: flex;
@@ -517,8 +511,8 @@ summary:focus-visible {
 }
 .archive-filters button:hover,
 .archive-filters button[aria-pressed="true"] {
-  border-color: var(--accent-text);
-  background: #b32f42;
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
   color: var(--paper);
 }
 .archive-results {
@@ -528,6 +522,7 @@ summary:focus-visible {
 .projects-archive-grid {
   display: grid;
   gap: 0.7rem;
+  margin-top: 0.7rem;
 }
 .projects-archive-card {
   display: grid;
@@ -542,7 +537,7 @@ summary:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  color: var(--signal);
+  color: var(--muted);
   font: 0.65rem var(--mono);
 }
 .projects-archive-card-empty {
@@ -600,9 +595,6 @@ summary:focus-visible {
   }
   .projects-archive-hero h1 {
     font-size: clamp(2.3rem, 11vw, 4.75rem);
-  }
-  .projects-archive-hero {
-    padding-inline: clamp(0.9rem, 4vw, 1.5rem);
   }
   .projects-archive-card {
     grid-template-columns: minmax(5rem, 26%) 1fr;
