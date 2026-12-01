@@ -3,6 +3,7 @@ import { ContactSection } from "@/components/contact-section";
 import { ExperienceSection } from "@/components/experience-section";
 import { HeroSection } from "@/components/hero-section";
 import { LivePreviewSection } from "@/components/live-preview-section";
+import { PixelMark } from "@/components/pixel-mark";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
 import { StackSection } from "@/components/stack-section";
@@ -19,7 +20,7 @@ export default function Home() {
             aria-labelledby="about-heading"
             className={styles["about-intro"]}
           >
-            <h2 id="about-heading">About me</h2>
+            <h2 id="about-heading"><PixelMark name="spark" />About me</h2>
             <div>
               <p className={styles["about-lead"]}>
                 A passionate <em>Full-stack Developer</em> with hands-on

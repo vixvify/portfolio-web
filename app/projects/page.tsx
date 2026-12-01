@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProjectArchive } from "@/components/project-archive";
+import { PixelMark } from "@/components/pixel-mark";
 
 export default function ProjectsPage() {
   return (
@@ -11,6 +12,10 @@ export default function ProjectsPage() {
         <section className="projects-archive-hero">
           <div className="projects-archive-hero-grid">
             <h1>Projects<span className="heading-dot">.</span></h1>
+            <span className="archive-stamp" aria-hidden="true">
+              <PixelMark name="archive" />
+              <PixelMark name="spark" />
+            </span>
           </div>
         </section>
         <ProjectArchive />

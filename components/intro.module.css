@@ -169,13 +169,8 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
-.about-intro h2::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  flex: none;
-  background: currentColor;
-  box-shadow: 5px 0 #9c4851, 0 5px #9c4851;
+.about-intro h2 :global(.pixel-mark) {
+  font-size: 3px;
 }
 .about-lead {
   max-width: 36ch;
