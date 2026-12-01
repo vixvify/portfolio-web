@@ -27,7 +27,7 @@ function Collaborators({ index }: { index: number }) {
               title={name}
               className="relative inline-block transition-transform hover:-translate-y-1"
             >
-              <Image src={avatar} alt={name} width={28} height={28} unoptimized className="size-7 rounded-full border border-[#080909] bg-[#111]" />
+              <Image src={avatar} alt={name} width={28} height={28} unoptimized className="size-7 rounded-full border border-[var(--line)] bg-[var(--paper)]" />
             </a>
           );
         })}

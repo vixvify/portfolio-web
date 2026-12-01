@@ -26,7 +26,7 @@ export function ProjectArchive() {
         {visible.map((project) => (
           <article key={project.name} className="projects-archive-card">
             <div className="projects-archive-card-media">
-              {project.image ? <Image src={project.image} alt={`${project.name} preview`} fill sizes="(min-width: 1440px) 328px, 25vw" className="object-cover" /> : <div className="projects-archive-card-empty">Preview coming soon</div>}
+              {project.image ? <Image src={project.image} alt={`${project.name} preview`} fill sizes="(max-width: 639px) 92vw, (min-width: 1440px) 328px, 25vw" className="object-cover" /> : <div className="projects-archive-card-empty">Preview coming soon</div>}
             </div>
             <div className="projects-archive-card-body">
               <span className="projects-archive-card-type">{project.type}</span>

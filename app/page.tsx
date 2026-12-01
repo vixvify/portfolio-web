@@ -10,7 +10,7 @@ import { StackSection } from "@/components/stack-section";
 
 export default function Home() {
   return (
-    <main className="site-shell min-h-screen">
+    <main className="site-shell dark-band min-h-screen">
       <SiteHeader />
       <div className="page-content">
         <HeroSection />
@@ -37,14 +37,16 @@ export default function Home() {
             <ProjectsSection />
           </div>
         </div>
-        <div className="atlas-body">
-          <LivePreviewSection />
-          <div className="profile-spread">
-            <StackSection />
-            <ExperienceSection />
+        <LivePreviewSection />
+        <div className="profile-band">
+          <div className="atlas-body">
+            <div className="profile-spread">
+              <StackSection />
+              <ExperienceSection />
+            </div>
           </div>
-          <ContactSection />
         </div>
+        <ContactSection />
       </div>
     </main>
   );
