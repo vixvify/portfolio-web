@@ -1,5 +1,11 @@
 .hero {
-  background: var(--bg);
+  --grid-line: color-mix(in srgb, var(--muted) 11%, transparent);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, var(--bg) 34%, transparent 80%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
   color: var(--fg);
 }
 .hero-copy {
@@ -25,7 +31,7 @@
   place-items: center;
   width: clamp(13rem, 28vw, 25rem);
   aspect-ratio: 5 / 4;
-  background: var(--paper);
+  background: var(--accent-fill);
   clip-path: polygon(
     var(--corner) 0, calc(100% - var(--corner)) 0,
     calc(100% - var(--corner)) var(--step), calc(100% - var(--step)) var(--step),
@@ -53,12 +59,12 @@
 .portrait-frame::before {
   top: var(--corner);
   left: var(--corner);
-  color: var(--accent-ink);
+  color: var(--highlight);
 }
 .portrait-frame::after {
   right: var(--corner);
   bottom: var(--corner);
-  color: var(--accent);
+  color: var(--accent-text);
   rotate: 180deg;
 }
 .profile-photo {
@@ -69,7 +75,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--paper);
   background: var(--surface);
   color: var(--signal);
   font: 700 1.5rem var(--mono);
@@ -126,10 +132,12 @@
   font-weight: 650;
 }
 .hero-actions .primary-action:hover {
-  border-color: var(--accent-text);
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
 }
 .hero-actions .secondary-action:hover {
   border-color: var(--signal);
+  background: var(--surface);
   color: var(--signal);
 }
 

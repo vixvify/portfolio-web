@@ -4,19 +4,17 @@ import { PixelMark } from "@/components/pixel-mark";
 
 export default function ProjectsPage() {
   return (
-    <main className="projects-archive">
+    <main className="projects-archive dark-band">
       <div className="projects-archive-shell">
         <header className="projects-archive-header">
-          <Link href="/" className="projects-archive-back">Back to home <span aria-hidden="true">↗</span></Link>
+          <Link href="/" className="projects-archive-back"><span aria-hidden="true">←</span> Back to home</Link>
         </header>
         <section className="projects-archive-hero">
-          <div className="projects-archive-hero-grid">
-            <h1>Projects<span className="heading-dot">.</span></h1>
-            <span className="archive-stamp" aria-hidden="true">
-              <PixelMark name="archive" />
-              <PixelMark name="spark" />
-            </span>
-          </div>
+          <h1>Projects<span className="heading-dot">.</span></h1>
+          <span className="archive-stamp" aria-hidden="true">
+            <PixelMark name="archive" />
+            <PixelMark name="spark" />
+          </span>
         </section>
         <ProjectArchive />
         <footer className="projects-archive-footer">
