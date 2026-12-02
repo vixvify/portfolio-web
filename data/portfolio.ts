@@ -6,6 +6,7 @@ type ProjectCollaborator = {
 
 export type Project = {
   name: string;
+  repoUrl: string;
   type: string;
   image: string;
   previewVideo?: string;
@@ -85,6 +86,7 @@ export const tools = [
 export const projects: Project[] = [
   {
     name: "D-Track",
+    repoUrl: "https://github.com/ParkPawapon/worklog-pa-fe",
     type: "Internal platform",
     image: "/d-track.png",
     description:
@@ -105,6 +107,7 @@ export const projects: Project[] = [
   },
   {
     name: "Bangmod Guesser",
+    repoUrl: "https://github.com/vixvify/bangmod-guesser",
     type: "University Gameplay",
     image: "/bmg.png",
     description:
@@ -127,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     name: "ACS Website",
+    repoUrl: "https://github.com/Narutchai01/acs-fe",
     type: "Department website",
     image: "/acs.png",
     description:
@@ -152,6 +156,7 @@ export const projects: Project[] = [
   },
   {
     name: "Cinefind",
+    repoUrl: "https://github.com/vixvify/cinefind-system",
     type: "AI Recommendation System",
     image: "/cinefind.png",
     description:
@@ -160,6 +165,7 @@ export const projects: Project[] = [
   },
   {
     name: "Veilframe",
+    repoUrl: "https://github.com/vixvify/veilframe-app",
     type: "Computer Vision Application",
     image: "/veilframe.png",
     previewVideo: "/previews/veilframe.mp4",
@@ -175,6 +181,7 @@ export const allProjects: Project[] = [
   ...projects,
   {
     name: "Yoodee",
+    repoUrl: "https://github.com/INTECH-Software-House/property-billing-api",
     type: "Condo billing system",
     image: "/coming-soon.png",
     description:
@@ -195,6 +202,7 @@ export const allProjects: Project[] = [
   },
   {
     name: "Cipher Quest",
+    repoUrl: "https://github.com/vixvify/byteforge-game",
     type: "Desktop Game",
     image: "/cipher.png",
     previewVideo: "/previews/cipher.mp4",
@@ -206,6 +214,7 @@ export const allProjects: Project[] = [
 
   {
     name: "Pirahus",
+    repoUrl: "https://github.com/Some1Names/PirahusNext",
     type: "Web platform",
     image: "/pirahus.png",
     description:
@@ -221,6 +230,7 @@ export const allProjects: Project[] = [
   },
   {
     name: "Glory",
+    repoUrl: "https://github.com/vixvify/glory-portal",
     type: "Movie Streaming Platform",
     image: "/glory.png",
     description:
@@ -236,6 +246,7 @@ export const allProjects: Project[] = [
   },
   {
     name: "Launchyard",
+    repoUrl: "https://github.com/vixvify/launchyard-app",
     type: "Developer Productivity Tool",
     image: "/lyd.png",
     description:
@@ -244,6 +255,7 @@ export const allProjects: Project[] = [
   },
   {
     name: "Bangkok Planetarium",
+    repoUrl: "https://github.com/vixvify/planetarium",
     type: "Web simulation",
     image: "/bangkok planetarium.png",
     description: "A web-based simulation of Bangkok Planetarium.",
@@ -254,6 +266,7 @@ export const allProjects: Project[] = [
   },
   {
     name: "Letter from Where",
+    repoUrl: "https://github.com/vixvify/letter-from-where",
     type: "Storytelling website",
     image: "/letterfromwhere.png",
     description:

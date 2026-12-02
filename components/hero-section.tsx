@@ -2,6 +2,7 @@ import Image from "next/image";
 import styles from "./intro.module.css";
 import Link from "next/link";
 import { contacts, profilePhoto } from "@/data/portfolio";
+import { PixelMark } from "./pixel-mark";
 
 export function HeroSection() {
   const github = contacts.find((contact) => contact.label === "GitHub");
@@ -32,6 +33,7 @@ export function HeroSection() {
               <span aria-hidden="true">V</span>
             )}
           </div>
+          <PixelMark name="cursor" />
         </div>
         <div className={styles["hero-actions"]}>
           <a href="#projects" className={styles["primary-action"]}>

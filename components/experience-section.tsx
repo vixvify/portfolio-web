@@ -6,7 +6,7 @@ export function ExperienceSection() {
     <section id="experience" className="section-block">
       <div className="section-heading">
         <h2 className="pixel-heading">
-          <PixelMark name="flag" />
+          <PixelMark name="case" />
           <span>Experience<span className="heading-dot">.</span></span>
         </h2>
       </div>

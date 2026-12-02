@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/portfolio";
 import { PixelMark } from "./pixel-mark";
+import { ProjectRepoLink } from "./project-repo-link";
 
 function getGithubAvatarUrl(username: string) {
   return `https://github.com/${username}.png`;
@@ -57,7 +58,10 @@ export function ProjectsSection() {
             <div className="print-caption">
               <div>
                 <p className="project-type">{project.type}</p>
-                <h3>{project.name}</h3>
+                <div className="project-title-row">
+                  <h3>{project.name}</h3>
+                  <ProjectRepoLink project={project} />
+                </div>
               </div>
               <details>
                 <summary aria-label={`Details for ${project.name}`}>Details</summary>
