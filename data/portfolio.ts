@@ -156,7 +156,18 @@ export const projects: Project[] = [
     image: "/cinefind.png",
     description:
       "An AI-powered movie recommendation system that suggests movies based on user preferences using content-based filtering and TF-IDF.",
-    stack: ["Next.js", "Python", "Scikit-learn"],
+    stack: ["Next.js", "Python"],
+  },
+  {
+    name: "Veilframe",
+    type: "Computer Vision Application",
+    image: "/veilframe.png",
+    previewVideo: "/previews/veilframe.mp4",
+    previewDescription:
+      "Protect video privacy with intelligent object detection and selective blurring.",
+    description:
+      "An intelligent video privacy application that uses computer vision to detect and selectively blur sensitive objects, allowing users to control what remains visible while preserving the original video context.",
+    stack: ["Tauri", "Python"],
   },
 ];
 
@@ -192,6 +203,7 @@ export const allProjects: Project[] = [
       "An interactive cybersecurity puzzle game featuring challenges in cryptography, Linux commands, and SQL, designed to promote learning through gameplay.",
     stack: ["Java"],
   },
+
   {
     name: "Pirahus",
     type: "Web platform",
