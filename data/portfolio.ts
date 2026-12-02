@@ -201,7 +201,7 @@ export const allProjects: Project[] = [
     ],
   },
   {
-    name: "Cipher Quest",
+    name: "ByteForge",
     repoUrl: "https://github.com/vixvify/byteforge-game",
     type: "Desktop Game",
     image: "/cipher.png",
@@ -227,6 +227,15 @@ export const allProjects: Project[] = [
         avatarUrl: "",
       },
     ],
+  },
+  {
+    name: "Matrix Solver",
+    repoUrl: "https://github.com/vixvify/matrix-solver",
+    type: "Web Application",
+    image: "/ms.png",
+    description:
+      "A web-based tool for solving systems of linear equations using various matrix computation methods.",
+    stack: ["Next.js"],
   },
   {
     name: "Glory",
@@ -262,6 +271,15 @@ export const allProjects: Project[] = [
     previewVideo: "/previews/planet.mp4",
     previewDescription:
       "Explore Bangkok’s planetarium in a browser-based simulation.",
+    stack: ["Next.js"],
+  },
+  {
+    name: "Matrix-analyzer",
+    repoUrl: "https://github.com/vixvify/matrix-analyzer",
+    type: "Web Application",
+    image: "/ma.png",
+    description:
+      "A web-based tool for matrix analysis, eigenvalue computation, and matrix diagonalization.",
     stack: ["Next.js"],
   },
   {
