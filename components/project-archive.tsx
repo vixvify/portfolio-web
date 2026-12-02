@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { allProjects } from "@/data/portfolio";
+import { ProjectRepoLink } from "./project-repo-link";
 
 const filters = ["All", ...new Set(allProjects.flatMap((project) => project.stack))];
 
@@ -30,7 +31,10 @@ export function ProjectArchive() {
             </div>
             <div className="projects-archive-card-body">
               <span className="projects-archive-card-type">{project.type}</span>
-              <h2>{project.name}</h2>
+              <div className="project-title-row">
+                <h2>{project.name}</h2>
+                <ProjectRepoLink project={project} />
+              </div>
               <p>{project.description}</p>
               <div className="projects-archive-card-tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
             </div>

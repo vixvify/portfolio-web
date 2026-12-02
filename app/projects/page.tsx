@@ -11,10 +11,7 @@ export default function ProjectsPage() {
         </header>
         <section className="projects-archive-hero">
           <h1>Projects<span className="heading-dot">.</span></h1>
-          <span className="archive-stamp" aria-hidden="true">
-            <PixelMark name="archive" />
-            <PixelMark name="spark" />
-          </span>
+          <PixelMark name="archive" />
         </section>
         <ProjectArchive />
         <footer className="projects-archive-footer">

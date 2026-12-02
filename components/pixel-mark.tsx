@@ -1,83 +1,10 @@
-import type { CSSProperties } from "react";
+type PixelMotif = "cursor" | "pencil" | "folder" | "film" | "chip" | "case" | "archive" | "mail";
 
-const sprites = {
-  folder: [
-    ".......",
-    "###....",
-    "#..####",
-    "#######",
-    "#.....#",
-    "#.....#",
-    "#######",
-  ],
-  film: [
-    "#######",
-    "#..#..#",
-    "#######",
-    "#.....#",
-    "#######",
-    "#..#..#",
-    "#######",
-  ],
-  chip: [
-    "..#.#..",
-    ".#####.",
-    "##...##",
-    ".#.#.#.",
-    "##...##",
-    ".#####.",
-    "..#.#..",
-  ],
-  flag: [
-    ".#####.",
-    ".#...##",
-    ".#....#",
-    ".######",
-    ".#.....",
-    ".#.....",
-    "###....",
-  ],
-  mail: [
-    ".......",
-    "#######",
-    "##...##",
-    "#.#.#.#",
-    "#..#..#",
-    "#.....#",
-    "#######",
-  ],
-  spark: [
-    "...#...",
-    "...#...",
-    "..###..",
-    "#######",
-    "..###..",
-    "...#...",
-    "...#...",
-  ],
-  archive: [
-    "#######",
-    "#.....#",
-    "#..#..#",
-    "#######",
-    "#.....#",
-    "#..#..#",
-    "#######",
-  ],
-} as const;
-
-export function PixelMark({ name }: { name: keyof typeof sprites }) {
-  const pixels = sprites[name].flatMap((row, y) =>
-    [...row].flatMap((cell, x) =>
-      cell === "#" ? [`${x}em ${y}em currentColor`] : [],
-    ),
-  );
-
+export function PixelMark({ name }: { name: PixelMotif }) {
   return (
-    <span
-      aria-hidden="true"
-      className="pixel-mark"
-      style={{ "--pixels": pixels.join(", ") } as CSSProperties}
-    />
+    <svg className={`pixel-mark pixel-mark--${name}`} viewBox="0 0 24 24"
+      shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+      <use href={`/pixel-stickers.svg#${name}`} />
+    </svg>
   );
 }

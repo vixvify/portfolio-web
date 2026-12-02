@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f2efed;
-  --accent: #d02f45;
-  --accent-text: #ffd8da;
-  --accent-ink: #67162b;
-  --accent-fill: #b51f38;
-  --highlight: #ffb5ab;
-  --ink: #202020;
+  --paper: #fff5e6;
+  --accent: #ff405b;
+  --accent-text: #ff8995;
+  --accent-ink: #971634;
+  --accent-fill: #c3183e;
+  --highlight: #ffd294;
+  --ink: #202022;
   --ink-muted: #625255;
   --mono: Consolas, "Liberation Mono", monospace;
 }
@@ -180,7 +180,7 @@ summary:focus-visible {
   margin: auto;
 }
 .work-band {
-  --bg: #eee4d6;
+  --bg: #fff0d8;
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(3.75rem, 6vw, 6rem);
@@ -243,7 +243,7 @@ summary:focus-visible {
   box-shadow: var(--pixels);
 }
 .heading-dot {
-  color: var(--signal);
+  color: var(--accent);
   font-style: normal;
 }
 .work-gallery {
@@ -261,8 +261,84 @@ summary:focus-visible {
   border: 1px solid var(--line);
 }
 .work-band .work-print {
-  border-color: #b6a696;
-  box-shadow: 0 2px 0 rgb(32 32 32 / 8%);
+  border-color: #cbb89f;
+  box-shadow: 4px 4px 0 #e6c8a6;
+}
+.project-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+}
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  border: 1px solid currentColor;
+  color: var(--signal);
+  font: 700 0.75rem var(--mono);
+}
+.project-repo-link:is(:hover, :focus-visible) {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: white;
+}
+.city-strip {
+  --landmark-position: 72%;
+  position: relative;
+  height: clamp(2rem, 4vw, 3rem);
+  pointer-events: none;
+  border-bottom: 2px solid var(--accent);
+  isolation: isolate;
+}
+.city-strip::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 16px;
+  background: url("/pixel-rooftops.svg") repeat-x bottom / 110px 16px;
+  opacity: 0.6;
+}
+.city-strip svg {
+  position: absolute;
+  bottom: 0;
+  left: var(--landmark-position);
+  transform: translateX(-50%);
+  height: 100%;
+  fill: var(--accent);
+}
+.city-lights { fill: #ffce88; }
+.city-shadow { fill: var(--accent-ink); }
+.city-strip--downtown {
+  height: clamp(2.75rem, 6vw, 5rem);
+  --landmark-position: 68%;
+}
+.city-strip--bridge { --landmark-position: 27%; }
+.city-strip--cinema { --landmark-position: 24%; }
+.city-strip--offices { --landmark-position: 38%; }
+.section-heading:has(+ .city-strip),
+.projects-archive-hero {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.section-heading + .city-strip {
+  margin-bottom: 1.25rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #projects:is(:hover, :focus-within) .city-train {
+    animation: train-departs 4s steps(36) both;
+  }
+  @keyframes train-departs {
+    20% { transform: translateX(0); }
+    65% { transform: translateX(64px); opacity: 1; }
+    66% { transform: translateX(-46px); opacity: 0; }
+    70% { opacity: 1; }
+    to { transform: translateX(0); }
+  }
 }
 .work-cover,
 .projects-archive-card-media {
@@ -323,6 +399,14 @@ summary:focus-visible {
 }
 .live-preview {
   padding-block: clamp(3.75rem, 6vw, 6rem);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: clamp(4rem, 14vw, 15rem) 4px;
+  background-position: top right;
+  background-repeat: no-repeat;
+}
+.live-preview .section-heading {
+  align-items: center;
+  border-color: var(--accent);
 }
 .live-preview .print-caption h3 {
   font-size: clamp(1.1rem, 1.9vw, 1.8rem);
@@ -351,7 +435,7 @@ summary:focus-visible {
   gap: 0.55rem;
 }
 .stack-group-title {
-  color: var(--fg);
+  color: var(--highlight);
   font-weight: 650;
 }
 .stack-group-head,
@@ -388,12 +472,23 @@ summary:focus-visible {
   font: 0.65rem var(--mono);
 }
 .contact-section {
+  position: relative;
   padding-block: clamp(1.5rem, 4vw, 4rem);
-  --line: #824453;
-  --muted: var(--accent-text);
+  --line: #ff99a8;
+  --muted: var(--paper);
   --signal: var(--highlight);
-  background: color-mix(in srgb, var(--accent-ink) 58%, var(--ink));
+  background: var(--accent-ink);
+  border-top: 6px solid var(--accent);
   color: var(--paper);
+}
+.contact-section::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: auto 0 calc(100% + 6px);
+  height: 32px;
+  background: url("/pixel-rooftops.svg") repeat-x bottom / 160px 32px;
+  pointer-events: none;
 }
 .contact-invitation,
 .contact-bottom,
@@ -470,31 +565,11 @@ summary:focus-visible {
   justify-content: space-between;
   gap: 0.8rem;
   padding-block: clamp(1rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 3.25rem);
-  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--ink) 35%, transparent),
+    radial-gradient(circle, #ff89953d 1px, transparent 1.5px) right / 8px 8px;
 }
 .projects-archive-hero h1 {
   font-size: clamp(3.25rem, 8vw, 7.5rem);
-}
-.archive-stamp {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: clamp(3.25rem, 9vw, 7rem);
-  aspect-ratio: 5 / 4;
-  background: var(--accent-fill);
-  clip-path: polygon(8% 0, 100% 0, 100% 90%, 92% 90%, 92% 100%, 0 100%, 0 10%, 8% 10%);
-}
-.archive-stamp .pixel-mark:first-child {
-  font-size: clamp(3px, 0.65vw, 8px);
-  color: var(--paper);
-}
-.archive-stamp .pixel-mark:last-child {
-  position: absolute;
-  top: 10%;
-  right: 9%;
-  font-size: clamp(1.5px, 0.35vw, 4px);
-  color: var(--highlight);
 }
 .archive-toolbar {
   display: flex;

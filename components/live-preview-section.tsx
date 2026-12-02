@@ -1,6 +1,7 @@
 import { allProjects, type Project } from "@/data/portfolio";
 import { PreviewVideo } from "./preview-video";
 import { PixelMark } from "./pixel-mark";
+import { ProjectRepoLink } from "./project-repo-link";
 
 const previewProjects = allProjects.filter(
   (project): project is Project & { previewVideo: string } =>
@@ -31,7 +32,10 @@ export function LivePreviewSection() {
                 />
               </div>
               <div className="print-caption">
-                <h3>{project.name}</h3>
+                <div className="project-title-row">
+                  <h3>{project.name}</h3>
+                  <ProjectRepoLink project={project} />
+                </div>
                 <p className="preview-description">
                   {project.previewDescription ?? project.description}
                 </p>
