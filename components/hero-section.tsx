@@ -8,7 +8,7 @@ export function HeroSection() {
   const github = contacts.find((contact) => contact.label === "GitHub");
   return (
     <section id="top" className={styles.hero}>
-      <div className={styles["hero-copy"]}>
+      <div data-scroll-motion="hero" className={styles["hero-copy"]}>
         <div className={styles["hero-name"]}>
           <h1 className={styles["hero-title"]}>Vixvify</h1>
           <p className={styles["hero-role"]}>Full-stack developer</p>

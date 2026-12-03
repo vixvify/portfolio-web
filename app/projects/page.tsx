@@ -9,7 +9,7 @@ export default function ProjectsPage() {
         <header className="projects-archive-header">
           <Link href="/" className="projects-archive-back"><span aria-hidden="true">←</span> Back to home</Link>
         </header>
-        <section className="projects-archive-hero">
+        <section data-scroll-motion="heading" className="projects-archive-hero">
           <h1>Projects<span className="heading-dot">.</span></h1>
           <PixelMark name="archive" />
         </section>

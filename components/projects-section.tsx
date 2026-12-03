@@ -40,7 +40,7 @@ function Collaborators({ index }: { index: number }) {
 export function ProjectsSection() {
   return (
     <section id="projects" className="section-block">
-      <div className="section-heading">
+      <div data-scroll-motion="heading" className="section-heading">
         <h2 className="pixel-heading">
           <PixelMark name="folder" />
           <span>Selected work<span className="heading-dot">.</span></span>
@@ -51,7 +51,11 @@ export function ProjectsSection() {
       </div>
       <div className="work-gallery">
         {projects.map((project, index) => (
-          <article key={project.name} className="work-print">
+          <article
+            key={project.name}
+            data-scroll-motion={index % 2 === 0 ? "card-left" : "card-right"}
+            className="work-print"
+          >
             <div className="work-cover">
               {project.image && <Image src={project.image} alt={`${project.name} preview`} fill sizes="(min-width: 1200px) 38vw, (min-width: 700px) 45vw, 94vw" className="object-cover" />}
             </div>

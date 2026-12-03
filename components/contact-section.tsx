@@ -5,7 +5,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="contact-section">
       <div className="atlas-body">
-        <a href="mailto:asnaweeezor@gmail.com" className="contact-invitation">
+        <a href="mailto:asnaweeezor@gmail.com" data-scroll-motion="zoom" className="contact-invitation">
           <h2>Let&apos;s <em>talk.</em></h2>
           <span className="contact-icon" aria-hidden="true"><PixelMark name="mail" /></span>
         </a>
