@@ -131,6 +131,7 @@ summary:focus-visible {
 }
 .page-content {
   min-width: 0;
+  overflow-x: clip;
 }
 
 .project-type,
@@ -160,8 +161,27 @@ summary:focus-visible {
   background: var(--accent-ink);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .projects-archive-card {
-    animation: arrive 0.45s ease-out backwards;
+  .projects-archive-card > * {
+    animation: arrive 520ms cubic-bezier(.16, 1, .3, 1) backwards;
+  }
+  .projects-archive-card:nth-child(2) > * { animation-delay: 45ms; }
+  .projects-archive-card:nth-child(3) > * { animation-delay: 90ms; }
+  .projects-archive-card:nth-child(n+4) > * { animation-delay: 135ms; }
+  .print-caption details[open] > :not(summary) {
+    animation: arrive 260ms ease-out;
+  }
+  .project-repo-link, .collection-link, .archive-filters button {
+    transition: background-color 180ms ease, color 180ms ease, translate 160ms ease;
+  }
+  :is(.project-repo-link, .collection-link, .archive-filters button):active {
+    translate: 0 2px;
+  }
+  :is(.project-repo-link, .collection-link, .contact-link) > span {
+    display: inline-block;
+    transition: transform 180ms ease-out;
+  }
+  :is(.project-repo-link, .collection-link, .contact-link):is(:hover, :focus-visible) > span {
+    transform: translate(2px, -2px);
   }
   @keyframes arrive {
     from {
@@ -233,15 +253,6 @@ summary:focus-visible {
   font-size: clamp(3px, 0.55vw, 6px);
   color: var(--signal);
 }
-.pixel-mark::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1em;
-  height: 1em;
-  box-shadow: var(--pixels);
-}
 .heading-dot {
   color: var(--accent);
   font-style: normal;
@@ -287,57 +298,39 @@ summary:focus-visible {
   border-color: var(--accent-fill);
   color: white;
 }
-.city-strip {
-  --landmark-position: 72%;
-  position: relative;
-  height: clamp(2rem, 4vw, 3rem);
-  pointer-events: none;
-  border-bottom: 2px solid var(--accent);
-  isolation: isolate;
-}
-.city-strip::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 16px;
-  background: url("/pixel-rooftops.svg") repeat-x bottom / 110px 16px;
-  opacity: 0.6;
-}
-.city-strip svg {
-  position: absolute;
-  bottom: 0;
-  left: var(--landmark-position);
-  transform: translateX(-50%);
-  height: 100%;
-  fill: var(--accent);
-}
-.city-lights { fill: #ffce88; }
-.city-shadow { fill: var(--accent-ink); }
-.city-strip--downtown {
-  height: clamp(2.75rem, 6vw, 5rem);
-  --landmark-position: 68%;
-}
-.city-strip--bridge { --landmark-position: 27%; }
-.city-strip--cinema { --landmark-position: 24%; }
-.city-strip--offices { --landmark-position: 38%; }
-.section-heading:has(+ .city-strip),
-.projects-archive-hero {
-  margin-bottom: 0;
-  border-bottom: 0;
-}
-.section-heading + .city-strip {
-  margin-bottom: 1.25rem;
+.pixel-mark--archive {
+  width: clamp(3.5rem, 9vw, 7rem);
+  height: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #projects:is(:hover, :focus-within) .city-train {
-    animation: train-departs 4s steps(36) both;
+  .pixel-mark--cursor {
+    animation: cursor-tap 3.2s steps(4, end) infinite;
   }
-  @keyframes train-departs {
-    20% { transform: translateX(0); }
-    65% { transform: translateX(64px); opacity: 1; }
-    66% { transform: translateX(-46px); opacity: 0; }
-    70% { opacity: 1; }
-    to { transform: translateX(0); }
+  .pixel-mark--pencil, .pixel-mark--film {
+    transform-origin: 20% 85%;
+    animation: pixel-tilt 3.8s steps(3, end) infinite;
+  }
+  .pixel-mark--folder, .pixel-mark--archive, .pixel-mark--case, .pixel-mark--mail {
+    animation: pixel-hop 3.4s steps(4, end) infinite;
+  }
+  .pixel-mark--chip {
+    animation: chip-glow 3s ease-in-out infinite;
+  }
+  @keyframes cursor-tap {
+    0%, 20%, 65%, 100% { transform: translate(0, 0); }
+    45%, 53% { transform: translate(-4px, -4px); }
+  }
+  @keyframes pixel-hop {
+    0%, 15%, 60%, 100% { transform: translateY(0); }
+    35% { transform: translateY(-4px); }
+  }
+  @keyframes pixel-tilt {
+    0%, 15%, 70%, 100% { transform: rotate(0); }
+    35% { transform: rotate(-9deg); }
+    53% { transform: rotate(3deg); }
+  }
+  @keyframes chip-glow {
+    50% { filter: drop-shadow(0 0 3px var(--accent)); }
   }
 }
 .work-cover,
@@ -399,10 +392,6 @@ summary:focus-visible {
 }
 .live-preview {
   padding-block: clamp(3.75rem, 6vw, 6rem);
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: clamp(4rem, 14vw, 15rem) 4px;
-  background-position: top right;
-  background-repeat: no-repeat;
 }
 .live-preview .section-heading {
   align-items: center;
@@ -547,6 +536,7 @@ summary:focus-visible {
 
 .projects-archive {
   min-height: 100svh;
+  overflow-x: clip;
 }
 .projects-archive-shell {
   width: min(100% - clamp(2.5rem, 8vw, 9rem), 82rem);

@@ -14,15 +14,19 @@ export function LivePreviewSection() {
   return (
     <section id="live-preview" aria-labelledby="live-preview-heading" className="live-preview">
       <div className="atlas-body">
-        <div className="section-heading">
+        <div data-scroll-motion="heading" className="section-heading">
           <h2 id="live-preview-heading" className="pixel-heading">
             <PixelMark name="film" />
             <span>Live preview<span className="heading-dot">.</span></span>
           </h2>
         </div>
         <div className="work-gallery">
-          {previewProjects.map((project) => (
-            <article key={project.name} className="work-print">
+          {previewProjects.map((project, index) => (
+            <article
+              key={project.name}
+              data-scroll-motion={index % 2 === 0 ? "card-left" : "card-right"}
+              className="work-print"
+            >
               <div className="work-cover">
                 <PreviewVideo
                   name={project.name}

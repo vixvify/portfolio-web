@@ -3,30 +3,28 @@ import { SkillGroup } from "./skill-group";
 import { PixelMark } from "./pixel-mark";
 
 export function StackSection() {
+  const groups = [
+    { title: "Frontend", items: frontend },
+    { title: "Backend", items: backend },
+    { title: "Database", items: database },
+    { title: "Infrastructure", items: infrastructure },
+    { title: "Tools", items: tools },
+  ];
+
   return (
     <section id="stack" className="section-block">
-      <div className="section-heading">
+      <div data-scroll-motion="heading" className="section-heading">
         <h2 className="pixel-heading">
           <PixelMark name="chip" />
           <span>Toolkit<span className="heading-dot">.</span></span>
         </h2>
       </div>
       <div className="stack-grid">
-        <div className="stack-column">
-          <SkillGroup title="Frontend" items={frontend} />
-        </div>
-        <div className="stack-column">
-          <SkillGroup title="Backend" items={backend} />
-        </div>
-        <div className="stack-column">
-          <SkillGroup title="Database" items={database} />
-        </div>
-        <div className="stack-column">
-          <SkillGroup title="Infrastructure" items={infrastructure} />
-        </div>
-        <div className="stack-column">
-          <SkillGroup title="Tools" items={tools} />
-        </div>
+        {groups.map((group) => (
+          <div key={group.title} data-scroll-motion="stack" className="stack-column">
+            <SkillGroup title={group.title} items={group.items} />
+          </div>
+        ))}
       </div>
     </section>
   );

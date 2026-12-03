@@ -4,7 +4,7 @@ import { PixelMark } from "./pixel-mark";
 export function ExperienceSection() {
   return (
     <section id="experience" className="section-block">
-      <div className="section-heading">
+      <div data-scroll-motion="heading" className="section-heading">
         <h2 className="pixel-heading">
           <PixelMark name="case" />
           <span>Experience<span className="heading-dot">.</span></span>
@@ -13,7 +13,7 @@ export function ExperienceSection() {
 
       <div className="experience-list">
         {experience.map((item) => (
-          <div key={`${item.company}-${item.role}`} className="experience-item">
+          <div key={`${item.company}-${item.role}`} data-scroll-motion="timeline" className="experience-item">
             <div className="experience-period">
               <span className="font-mono text-xs font-semibold text-[var(--muted)] tabular-nums">{item.period}</span>
               <span className="inline-flex w-fit items-center border border-[var(--line)] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--signal)]">{item.type}</span>

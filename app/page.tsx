@@ -21,8 +21,8 @@ export default function Home() {
               aria-labelledby="about-heading"
               className={styles["about-intro"]}
             >
-              <h2 id="about-heading"><PixelMark name="pencil" />About me</h2>
-              <div>
+              <h2 id="about-heading" data-scroll-motion="slide-left"><PixelMark name="pencil" />About me</h2>
+              <div data-scroll-motion="slide-right">
                 <p className={styles["about-lead"]}>
                   A passionate <em>Full-stack Developer</em> with hands-on
                   experience in professional software development.
