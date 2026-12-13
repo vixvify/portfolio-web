@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="cat" viewBox="0 0 24 24">
+    <path fill="#fff1d5" d="M2 3h3v2h2v2h10V5h2V3h3v7h1v8h-2v2H3v-2H1v-8h1z"/>
+    <path fill="#ff6064" d="M3 5h2v2h1v1H3zm18 0h-2v2h-1v1h3zM3 15h4v2H3zm14 0h4v2h-4z"/>
+    <path fill="#25131e" d="M6 11h2v4H6zm10 0h2v4h-2zm-5 3h2v2h-2zm-2 2h2v1H9zm4 0h2v1h-2z"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 13 12">
+    <path fill="#ad1e38" d="M0 2h1V1h4v1h3V1h4v1h1v5h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H2V8H1V7H0z"/>
+    <path fill="#ff485c" d="M0 2h1V1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0z"/>
+    <path fill="#ffdec2" d="M2 2h2v1H3v1H2z"/>
+  </symbol>
   <symbol id="cursor" viewBox="0 0 24 24">
     <path fill="#481729" d="M4 2h3v2h3v2h3v2h3v2h3v2h3v3h-7v2h2v3h2v2h-6v-2h-2v-3H9v2H6v2H4z"/>
     <path fill="#fff0d8" d="M5 3h2v2h3v2h3v2h3v2h3v2h-7v3h2v3h2v2h-3v-2h-2v-3H9v-2H7v3H5z"/>

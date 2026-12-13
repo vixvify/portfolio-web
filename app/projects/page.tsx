@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProjectArchive } from "@/components/project-archive";
 import { PixelMark } from "@/components/pixel-mark";
+import { PageMotion } from "@/components/page-motion";
 
 export default function ProjectsPage() {
   return (
@@ -9,9 +10,9 @@ export default function ProjectsPage() {
         <header className="projects-archive-header">
           <Link href="/" className="projects-archive-back"><span aria-hidden="true">←</span> Back to home</Link>
         </header>
-        <section data-scroll-motion="heading" className="projects-archive-hero">
-          <h1>Projects<span className="heading-dot">.</span></h1>
+        <section data-scroll-motion className="projects-archive-hero">
           <PixelMark name="archive" />
+          <h1>Projects<span className="heading-dot">.</span></h1>
         </section>
         <ProjectArchive />
         <footer className="projects-archive-footer">
@@ -20,6 +21,7 @@ export default function ProjectsPage() {
           <Link href="/">Back to portfolio ↑</Link>
         </footer>
       </div>
+      <PageMotion />
     </main>
   );
 }
