@@ -160,9 +160,6 @@ summary:focus-visible {
     from { transform: translateX(-95%) skewX(-12deg); }
     to { transform: translateX(95%) skewX(-12deg); }
   }
-  .work-cover img, .projects-archive-card-media img {
-    scale: calc(1.055 - var(--travel, 1) * .055);
-  }
   .section-heading, .stack-column {
     position: relative;
   }
