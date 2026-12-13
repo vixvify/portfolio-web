@@ -175,6 +175,17 @@ export const projects: Project[] = [
       "An intelligent video privacy application that uses computer vision to detect and selectively blur sensitive objects, allowing users to control what remains visible while preserving the original video context.",
     stack: ["Tauri", "Python"],
   },
+  {
+    name: "Neurosight",
+    repoUrl: "https://github.com/vixvify/neurosight-system",
+    type: "Medical AI & Computer Vision",
+    image: "/neuro.png",
+    previewDescription:
+      "Protect video privacy with intelligent object detection and selective blurring.",
+    description:
+      "A deep learning project designed to detect and segment brain tumor regions from MRI scans using computer vision, featuring automated image preprocessing, model training, performance evaluation, and visual prediction results.",
+    stack: ["Next.js", "Python"],
+  },
 ];
 
 export const allProjects: Project[] = [
