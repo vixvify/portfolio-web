@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 62" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ff833f" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ee4445" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="106" cy="29" rx="61" ry="29" fill="url(#glow)"/>
+  <path fill="#ffdc94" d="M107 15h4v1h-4v2h-2v3h-1v6h1v3h2v2h3v1h7v-1h3v-2h2v4h-2v3h-3v2h-3v1h-8v-1h-3v-2h-3v-3h-2v-3h-1v-7h1v-3h2v-3h3v-2h4z"/>
+  <path fill="#a53a45" d="M20 43h12v-3h9v-3h18v-2h7v2h10v3h7v2h24v2H20zm80 5h20v-3h8v-2h10v-3h14v3h4v2h7v2h9v2h-72z"/>
+  <path fill="#ed6852" d="M50 43h42v1H50zm71 5h18v1h-18zm-13-5h9v1h-9z"/>
+  <path fill="#ffd98e" d="M47 20h1v2h2v1h-2v2h-1v-2h-2v-1h2zm86 5h2v3h3v2h-3v3h-2v-3h-3v-2h3zM81 14h1v1h-1zm-20 9h1v1h-1zm23 6h2v2h-2zm65-16h1v1h-1z"/>
+</svg>

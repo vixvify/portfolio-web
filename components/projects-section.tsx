@@ -46,7 +46,12 @@ export function ProjectsSection() {
           <span>Selected work<span className="heading-dot">.</span></span>
         </h2>
         <Link href="/projects" className="collection-link">
-          See all projects <span aria-hidden="true">&#x2197;&#xfe0e;</span>
+          See all projects
+          <span aria-hidden="true">
+            <svg viewBox="0 0 12 12" width="18" height="18" fill="currentColor" shapeRendering="crispEdges">
+              <path d="M4 1h7v7H9V5H8v1H7v1H6v1H5v1H4v1H3v1H1V9h1V8h1V7h1V6h1V5h1V4h1V3H4z" />
+            </svg>
+          </span>
         </Link>
       </div>
       <div className="work-gallery">

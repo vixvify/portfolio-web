@@ -54,4 +54,45 @@
   <symbol id="mail" viewBox="0 0 7 7">
     <path fill="currentColor" fill-rule="evenodd" d="M0 1h7v5H0zm1 1v1h1V2zm4 0v1h1V2zM1 3v2h5V3H5v1H4v1H3V4H2V3zm1-1v1h1v1h1V3h1V2z"/>
   </symbol>
+  <symbol id="monitor" viewBox="0 0 16 16">
+    <path fill="#ff5260" d="M0 2h16v10H9v1h3v1H4v-1h3v-1H0z"/>
+    <path fill="#ffbc7e" d="M0 2h16v2H0zm0 8h16v1H0z"/>
+    <path fill="#47132a" d="M1 4h14v6H1z"/>
+    <path fill="#ffe5b3" d="M2 5h4v4H2zm5 0h6v1H7zm0 2h4v1H7z"/>
+  </symbol>
+  <symbol id="server" viewBox="0 0 16 16">
+    <path fill="#b72c46" d="M1 2h14v4H1zm0 5h14v4H1zm0 5h14v3H1z"/>
+    <path fill="#ff8d5e" d="M1 1h14v3H1zm0 5h14v3H1zm0 5h14v3H1z"/>
+    <path fill="#46102a" d="M3 2h6v1H3zm0 5h6v1H3zm0 5h6v1H3z"/>
+    <path fill="#fff1bb" d="M12 1h2v2h-2zm0 5h2v2h-2zm0 5h2v2h-2z"/>
+  </symbol>
+  <symbol id="robot" viewBox="0 0 16 16">
+    <path fill="#ff5362" d="M7 0h2v4H7zM0 7h16v4H0zm3 5h10v2H3z"/>
+    <path fill="#ffd698" d="M3 4h10v1h1v8H2V5h1z"/>
+    <path fill="#421126" d="M4 6h8v5H4z"/>
+    <path fill="#ff725d" d="M5 7h2v3H5zm4 0h2v3H9z"/>
+    <path fill="#fff1d8" d="M5 7h2v1H5zm4 0h2v1H9zM7 0h2v1H7z"/>
+  </symbol>
+  <symbol id="database" viewBox="0 0 16 16">
+    <path fill="#e84254" d="M2 3h12v10h-2v1H4v-1H2z"/>
+    <path fill="#ff995b" d="M2 3h9v10H4v-1H2z"/>
+    <path fill="#ffd994" d="M2 2h2V1h8v1h2v2h-2v1H4V4H2z"/>
+    <path fill="#71132c" d="M2 5h2v1h8V5h2v1h-2v1H4V6H2zm0 4h2v1h8V9h2v1h-2v1H4v-1H2z"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 16 16">
+    <path fill="#ff5d59" d="M0 8h2V6h2V4h2V3h4v1h2v2h2v1h2v5h-2v1H2v-1H0z"/>
+    <path fill="#ffae73" d="M0 8h2V6h2V4h2V3h4v1h2v2h2v2h1v2h-2v1H1v-1H0z"/>
+    <path fill="#ffedc3" d="M1 8h1V6h2V4h2V3h4v1h1v1H7v1H5v2H3v1H1z"/>
+  </symbol>
+  <symbol id="flask" viewBox="0 0 16 16">
+    <path fill="#ffe3af" d="M5 1h6v2h-1v3h1v2h2v2h1v4H2v-4h1V8h2V6h1V3H5z"/>
+    <path fill="#54122a" d="M7 3h2v4h1v2H6V7h1z"/>
+    <path fill="#ff455f" d="M5 9h6v1h1v1h1v2H3v-2h1v-1h1z"/>
+    <path fill="#ffbc7e" d="M5 11h2v1H5zm4-2h1v1H9zm3-5h2v2h-2z"/>
+  </symbol>
+  <symbol id="wrench" viewBox="0 0 16 16">
+    <path fill="#ff5164" d="M9 1h3v1h-1v1h-1v2h2v1h1V5h1V4h1v4h-2v1H9v1H8v1H7v1H6v2H5v1H1v-4h1v-1h2V9h1V8h1V7h1V3h2z"/>
+    <path fill="#ffd290" d="M9 1h3v1h-1v1h-1v2h1v1h2V5h1V4h1v3h-2v1H8v1H7v1H6v1H5v1H4v1H1v-2h1v-1h2V9h1V8h1V7h1V3h2z"/>
+    <path fill="#5b1326" d="M2 12h2v2H2z"/>
+  </symbol>
 </svg>

@@ -1,4 +1,6 @@
-type PixelMotif = "cursor" | "pencil" | "folder" | "film" | "chip" | "case" | "archive" | "mail" | "cat" | "heart";
+export type PixelMotif =
+  | "cursor" | "pencil" | "folder" | "film" | "chip" | "case" | "archive" | "mail" | "cat" | "heart"
+  | "monitor" | "server" | "robot" | "database" | "cloud" | "flask" | "wrench";
 
 export function PixelMark({ name }: { name: PixelMotif }) {
   return (

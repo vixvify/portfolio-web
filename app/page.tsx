@@ -54,12 +54,8 @@ export default function Home() {
         </div>
         <LivePreviewSection />
         <div className="profile-band">
-          <div className="atlas-body">
-            <div className="profile-spread">
-              <StackSection />
-              <ExperienceSection />
-            </div>
-          </div>
+          <StackSection />
+          <ExperienceSection />
         </div>
         <ContactSection />
       </div>

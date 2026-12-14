@@ -1,5 +1,8 @@
+import { PixelMark, type PixelMotif } from "./pixel-mark";
+
 type SkillGroupProps = {
   title: string;
+  icon: PixelMotif;
   items: {
     name: string;
     icon?: string;
@@ -9,40 +12,40 @@ type SkillGroupProps = {
   }[];
 };
 
-export function SkillGroup({ title, items }: SkillGroupProps) {
+export function SkillGroup({ title, icon, items }: SkillGroupProps) {
   return (
     <div className="stack-group">
-      <div className="stack-group-head">
-        <p className="stack-group-title">{title}</p>
-        <span className="stack-group-count">{String(items.length).padStart(2, "0")} skills</span>
-      </div>
-      <div className="skill-list">
+      <h3 className="stack-group-title">
+        <PixelMark name={icon} />
+        {title}
+      </h3>
+      <ul className="skill-list">
         {items.map((item) => (
-          <div key={item.name} className="skill-item group">
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center border border-[var(--line)]">
+          <li key={item.name} className="skill-item">
+            <span className="flex size-5 shrink-0 items-center justify-center">
               {item.iconUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.iconUrl} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
+                <img src={item.iconUrl} alt="" aria-hidden="true" className="size-5 object-contain" />
               ) : item.iconText ? (
-                <span aria-hidden="true" className="text-[0.45rem] font-bold leading-none" style={{ color: item.color }}>
+                <span aria-hidden="true" className="font-mono text-xs font-bold text-[var(--signal)]">
                   {item.iconText}
                 </span>
               ) : (
                 <span
                   aria-hidden="true"
-                  className="h-4 w-4 shrink-0"
+                  className="size-5 shrink-0"
                   style={{
-                    background: item.color,
+                    background: `color-mix(in srgb, ${item.color} 80%, white)`,
                     mask: `url(https://cdn.simpleicons.org/${item.icon}) center / contain no-repeat`,
                     WebkitMask: `url(https://cdn.simpleicons.org/${item.icon}) center / contain no-repeat`,
                   }}
                 />
               )}
             </span>
-            <span className="text-[0.78rem] text-[var(--fg)]">{item.name}</span>
-          </div>
+            {item.name}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

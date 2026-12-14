@@ -59,12 +59,24 @@ export const backend = [
     iconUrl: "https://elysiajs.com/assets/elysia.svg",
     color: "#f4f4f5",
   },
+  { name: "FastAPI", icon: "fastapi", color: "#009688" },
+];
+
+export const ai = [
+  { name: "Python", icon: "python", color: "#3776ab" },
+  { name: "PyTorch", icon: "pytorch", color: "#ee4c2c" },
+  { name: "OpenCV", icon: "opencv", color: "#5c3ee8" },
+  { name: "NumPy", icon: "numpy", color: "#4dabcf" },
+  { name: "Pandas", icon: "pandas", color: "#150458" },
+  { name: "Scikit-learn", icon: "scikitlearn", color: "#f7931e" },
 ];
 
 export const database = [
   { name: "PostgreSQL", icon: "postgresql", color: "#4169e1" },
   { name: "SQL", iconText: "SQL", color: "#4479a1" },
   { name: "MongoDB", icon: "mongodb", color: "#47a248" },
+  { name: "SQLite", icon: "sqlite", color: "#003b57" },
+  { name: "Redis", icon: "redis", color: "#ff4438" },
   { name: "Prisma", icon: "prisma", color: "#ffffff" },
 ];
 
@@ -74,7 +86,14 @@ export const infrastructure = [
   { name: "Linux", icon: "linux", color: "#fcc624" },
   { name: "Grafana", icon: "grafana", color: "#f46800" },
   { name: "Prometheus", icon: "prometheus", color: "#e6522c" },
+  { name: "GitHub Actions", icon: "githubactions", color: "#2088ff" },
   { name: "Cloudflare", icon: "cloudflare", color: "#f38020" },
+];
+
+export const testing = [
+  { name: "Vitest", icon: "vitest", color: "#6e9f18" },
+  { name: "Playwright", iconText: "PW", color: "#2ead33" },
+  { name: "Supertest", iconText: "ST", color: "#64748b" },
 ];
 
 export const tools = [
