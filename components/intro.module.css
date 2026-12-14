@@ -136,7 +136,6 @@
   background: radial-gradient(#ffb27b24 1px, transparent 1px) center / 20px 20px,
     radial-gradient(ellipse at 18% 75%, #9d292563, transparent 60%),
     linear-gradient(#120c12, #300c1d 68%, #681426);
-  border-top: 1px solid #70352f;
 }
 .intro {
   display: flex;
