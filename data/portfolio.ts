@@ -174,6 +174,15 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "Fluxen",
+    repoUrl: "https://github.com/vixvify/fluxen-core-service",
+    type: "Job Queue & Task Processing Engine",
+    image: "/fluxen.png",
+    description:
+      "A Go-powered job queue engine designed for asynchronous task processing, concurrent worker management, job scheduling, and reliable background execution.",
+    stack: ["Golang"],
+  },
+  {
     name: "Cinefind",
     repoUrl: "https://github.com/vixvify/cinefind-system",
     type: "AI Recommendation System",
@@ -193,17 +202,6 @@ export const projects: Project[] = [
     description:
       "An intelligent video privacy application that uses computer vision to detect and selectively blur sensitive objects, allowing users to control what remains visible while preserving the original video context.",
     stack: ["Tauri", "Python"],
-  },
-  {
-    name: "Neurosight",
-    repoUrl: "https://github.com/vixvify/neurosight-system",
-    type: "Medical AI & Computer Vision",
-    image: "/neuro.png",
-    previewDescription:
-      "Protect video privacy with intelligent object detection and selective blurring.",
-    description:
-      "A deep learning project designed to detect and segment brain tumor regions from MRI scans using computer vision, featuring automated image preprocessing, model training, performance evaluation, and visual prediction results.",
-    stack: ["Next.js", "Python"],
   },
 ];
 
@@ -240,6 +238,17 @@ export const allProjects: Project[] = [
     description:
       "An interactive cybersecurity puzzle game featuring challenges in cryptography, Linux commands, and SQL, designed to promote learning through gameplay.",
     stack: ["Java"],
+  },
+  {
+    name: "Neurosight",
+    repoUrl: "https://github.com/vixvify/neurosight-system",
+    type: "Medical AI & Computer Vision",
+    image: "/neuro.png",
+    previewDescription:
+      "Protect video privacy with intelligent object detection and selective blurring.",
+    description:
+      "A deep learning project designed to detect and segment brain tumor regions from MRI scans using computer vision, featuring automated image preprocessing, model training, performance evaluation, and visual prediction results.",
+    stack: ["Next.js", "Python"],
   },
 
   {
