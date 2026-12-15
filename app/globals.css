@@ -368,15 +368,12 @@ summary:focus-visible {
   border: 2px solid var(--line);
   box-shadow: 6px 6px #100e11;
 }
-.work-band .work-print {
-  --surface: #ffe4bc;
-  --ink: #240b16;
-  --line: #84342959;
-  --muted: #66423c;
-  --signal: var(--accent-ink);
-  color: var(--ink);
-  border-color: var(--ink);
-  box-shadow: 6px 6px var(--ink);
+.work-band .work-print,
+.projects-archive-card {
+  border: 1px solid color-mix(in srgb, var(--paper) 65%, var(--surface));
+  box-shadow:
+    0 4px var(--accent-fill),
+    0 6px var(--ink);
 }
 .work-band .work-print:last-child:nth-child(odd) {
   grid-column: 1 / -1;
