@@ -6,6 +6,7 @@ import { ExperienceSection } from "@/components/experience-section";
 import { HeroSection } from "@/components/hero-section";
 import { LivePreviewSection } from "@/components/live-preview-section";
 import { PixelMark } from "@/components/pixel-mark";
+import { PixelScene } from "@/components/pixel-scene";
 import { PageMotion } from "@/components/page-motion";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteHeader } from "@/components/site-header";
@@ -48,6 +49,7 @@ export default function Home() {
           </div>
         </section>
         <div className="work-band">
+          <PixelScene scene="sunset" />
           <div className="atlas-body">
             <ProjectsSection />
           </div>

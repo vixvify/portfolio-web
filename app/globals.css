@@ -52,6 +52,33 @@ summary:focus-visible {
   transform-origin: left;
   z-index: 30;
   background: var(--accent);
+  box-shadow: 0 0 8px #ff465cb3;
+}
+.pixel-scene {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.pixel-scene:not(.scene-studio) {
+  z-index: -1;
+}
+.scene-sunset, .scene-night {
+  height: clamp(8rem, 13vw, 13rem);
+}
+.scene-sunset {
+  mask-image: linear-gradient(90deg, transparent 37%, black 44% 72%, transparent 80%);
+}
+.scene-night {
+  mask-image: linear-gradient(90deg, transparent 32%, black 48%);
+}
+.scene-archive {
+  mask-image: linear-gradient(90deg, transparent 45%, black 65%);
+}
+.scene-skyline {
+  mask-image: linear-gradient(90deg, transparent 25%, black 54%);
 }
 .loading-screen {
   position: fixed;
@@ -103,7 +130,25 @@ summary:focus-visible {
   gap: clamp(1rem, 2.65vw, 3rem);
 }
 .nav-link {
+  position: relative;
   padding-block: 0.95rem;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: .35rem;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.nav-link[aria-current], .header-contact[aria-current] {
+  color: var(--highlight);
+}
+.nav-link:is([aria-current], :hover, :focus-visible)::after {
+  transform: scaleX(1);
 }
 .nav-link:hover,
 .nav-link:focus-visible,
@@ -157,6 +202,34 @@ summary:focus-visible {
   background: var(--accent-ink);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .nav-link::after { transition: transform .25s ease-out; }
+  .brand:hover .pixel-mark { animation: pixel-hop .7s steps(4) infinite; }
+  .experience-item[aria-current]::before {
+    animation: beacon 2.5s ease-out infinite;
+  }
+  @keyframes beacon {
+    0%, 100% { box-shadow: 0 0 0 4px var(--accent), 0 0 0 4px #ff465c00; }
+    30% { box-shadow: 0 0 0 4px var(--accent), 0 0 0 4px #ff465c80; }
+    75% { box-shadow: 0 0 0 4px var(--accent), 0 0 0 12px #ff465c00; }
+  }
+  .live-preview::after { animation: film-feed 3s steps(13) infinite; }
+  @keyframes film-feed {
+    to { background-position: left 0 top 26px, right 0 top 26px; }
+  }
+  .work-band::before, .live-preview::before {
+    animation: stars 3s ease-in-out infinite alternate;
+  }
+  @keyframes stars {
+    from { opacity: .25; }
+    to { opacity: .8; }
+  }
+  .contact-invitation:is(:hover, :focus-visible) .contact-icon {
+    animation: send-mail .6s steps(8);
+  }
+  @keyframes send-mail {
+    45% { transform: translate(25%, -25%) rotate(12deg); }
+    78% { transform: translate(-5%, 5%) rotate(-4deg); }
+  }
   .in-view .work-cover::after,
   .in-view .projects-archive-card-media::after {
     content: "";
@@ -554,8 +627,8 @@ summary:focus-visible {
   inset: 0 clamp(5px, 1.7vw, 2.5rem);
   z-index: -1;
   background:
-    var(--perforations) left / clamp(6px, 1vw, 12px) 100% no-repeat,
-    var(--perforations) right / clamp(6px, 1vw, 12px) 100% no-repeat;
+    var(--perforations) left top / clamp(6px, 1vw, 12px) 26px repeat-y,
+    var(--perforations) right top / clamp(6px, 1vw, 12px) 26px repeat-y;
   mask: linear-gradient(transparent, black 10%, black 90%, transparent);
 }
 .live-preview .print-caption h3 {
@@ -790,6 +863,8 @@ summary:focus-visible {
   color: var(--signal);
 }
 .projects-archive-hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1032,6 +1107,34 @@ summary:focus-visible {
   .work-band .section-block {
     padding-top: 6rem;
   }
+}
+@media (max-width: 760px) {
+  .scene-sunset, .scene-night {
+    height: 5rem;
+    mask-image: linear-gradient(transparent, black 20% 60%, transparent);
+  }
+  .scene-skyline {
+    top: 15%;
+    height: 68%;
+    mask-image: linear-gradient(transparent, black 22% 85%, transparent);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-print, .projects-archive-card, .stack-column {
+    transition: translate .22s ease-out, box-shadow .22s, border-color .22s;
+  }
+  .work-print:is(:hover, :focus-within),
+  .projects-archive-card:is(:hover, :focus-within) {
+    translate: 0 -4px;
+    border-color: var(--highlight);
+    box-shadow: 0 6px var(--accent-fill), 0 9px #190912, 0 12px 34px #ff465c26;
+  }
+  .stack-column:hover {
+    border-color: var(--signal);
+    box-shadow: inset 0 0 38px #ff603a14;
+  }
+  .stack-column:hover .pixel-mark { animation: pixel-hop .7s steps(5); }
+  .skill-item:hover > span { animation: pixel-tilt .5s steps(4); }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

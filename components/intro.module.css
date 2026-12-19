@@ -25,12 +25,32 @@
   inset: 0;
   background: linear-gradient(0deg, #120c12 0%, transparent 9%);
 }
+.studio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 19% 41% at 75.7% 38%, #ffcd7666, transparent),
+    radial-gradient(ellipse 9% 16% at 66% 65%, #ff54271a, transparent);
+  mix-blend-mode: screen;
+}
 .cat {
   position: absolute;
   inset: 41% auto auto 81.8%;
   width: 6.6%;
   height: 27%;
   min-width: 44px;
+}
+.cat:hover::before, .cat:focus-visible::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 48%;
+  width: 5px;
+  height: 5px;
+  background: var(--paper);
+  box-shadow: 0 -5px var(--paper), 0 5px var(--paper), 5px 0 var(--paper), -5px 0 var(--paper);
 }
 .affection {
   position: absolute;
@@ -253,14 +273,37 @@
   .portrait {
     transform: rotate(calc(-9deg + var(--travel, 1) * 5deg));
   }
-  .name { animation: print-name .65s steps(10) backwards; }
+  .studio::before { animation: sunset-light 6s ease-in-out infinite alternate; }
+  .name svg { overflow: visible; }
+  .name path {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: stamp .48s cubic-bezier(.23,.78,.31,1) backwards;
+  }
+  .name path:nth-child(2) { animation-delay: .06s; }
+  .name path:nth-child(3) { animation-delay: .12s; }
+  .name path:nth-child(4) { animation-delay: .18s; }
+  .name path:nth-child(5) { animation-delay: .24s; }
+  .name path:nth-child(6) { animation-delay: .30s; }
+  .name path:nth-child(7) { animation-delay: .36s; }
+  .name path:hover { fill: var(--highlight); }
+  .portrait { transition: rotate .28s ease; }
+  .portrait:hover { rotate: 5deg; }
+  .github, .actions a { transition: translate .18s, box-shadow .18s; }
+  .actions a:hover { translate: 0 -3px; }
+  .actions a:active { translate: 0 2px; }
   .terminal, .role::after { animation: blink 1.2s steps(1) infinite; }
   .embers::before, .embers::after { animation: drift 7s steps(24) infinite; }
   .embers::after { animation-delay: -3s; }
   .lives :global(.pixel-mark) { animation: beat 3.8s steps(3) infinite; }
   .lives :global(.pixel-mark):nth-child(2) { animation-delay: .15s; }
   .lives :global(.pixel-mark):nth-child(3) { animation-delay: .3s; }
-  @keyframes print-name { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% -20% 0); } }
+  @keyframes sunset-light { from { opacity: .15; } to { opacity: .9; } }
+  @keyframes stamp {
+    from { opacity: 0; transform: translateY(-24%) scaleY(1.1); }
+    50% { opacity: 1; transform: scaleY(.85); }
+    75% { transform: scaleY(1.06); }
+  }
   @keyframes blink { 50% { opacity: 0; } }
   @keyframes beat { 0%, 21%, 100% { translate: 0; } 10% { translate: 0 -5px; } }
   @keyframes drift {
