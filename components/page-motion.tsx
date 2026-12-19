@@ -16,6 +16,9 @@ export function PageMotion() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let elements = document.querySelectorAll<HTMLElement>("[data-scroll-motion]");
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".site-header a[href^='#']"));
+    const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+    let current: HTMLAnchorElement | undefined;
 
     const update = () => {
       frame = 0;
@@ -23,7 +26,17 @@ export function PageMotion() {
       const distance = document.documentElement.scrollHeight - viewport;
       const amount = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
       const phases = reduced.matches ? [] : Array.from(elements, (element) => scrollPhase(element, viewport));
+      const marker = amount === 1 ? viewport : viewport * .32;
+      const active = links.find((_, index) => {
+        const bounds = sections[index]?.getBoundingClientRect();
+        return bounds && bounds.top <= marker && bounds.bottom >= marker;
+      });
 
+      if (active !== current) {
+        current?.removeAttribute("aria-current");
+        active?.setAttribute("aria-current", "location");
+        current = active;
+      }
       if (progress.current) progress.current.style.transform = `scaleX(${amount})`;
       phases.forEach((phase, index) => {
         const element = elements[index];
@@ -61,6 +74,7 @@ export function PageMotion() {
       cancelAnimationFrame(frame);
       catalogChanges.disconnect();
       resize.disconnect();
+      current?.removeAttribute("aria-current");
       elements.forEach((element) => {
         element.classList.remove("in-view");
         element.style.removeProperty("--travel");

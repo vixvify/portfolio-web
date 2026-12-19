@@ -1,6 +1,7 @@
 import { allProjects, type Project } from "@/data/portfolio";
 import { PreviewVideo } from "./preview-video";
 import { PixelMark } from "./pixel-mark";
+import { PixelScene } from "./pixel-scene";
 import { ProjectRepoLink } from "./project-repo-link";
 
 const previewProjects = allProjects.filter(
@@ -13,6 +14,7 @@ export function LivePreviewSection() {
 
   return (
     <section id="live-preview" aria-labelledby="live-preview-heading" className="live-preview">
+      <PixelScene scene="night" />
       <div className="atlas-body">
         <div data-scroll-motion className="section-heading">
           <h2 id="live-preview-heading" className="pixel-heading">
