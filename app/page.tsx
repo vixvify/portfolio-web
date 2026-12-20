@@ -45,6 +45,23 @@ export default function Home() {
                 cloud computing, with a commitment to building scalable and
                 reliable software solutions.
               </p>
+              <nav className={styles.documents} aria-label="CV and resume">
+                {["CV", "Resume"].map((label) => {
+                  const href = `/documents/${label.toLowerCase()}.pdf`;
+                  return (
+                    <div key={label} className={styles.document}>
+                      <span className={styles.fileType} aria-hidden="true">PDF</span>
+                      <strong>{label}</strong>
+                      <a href={href} target="_blank" rel="noreferrer" aria-label={`View ${label} (PDF, new tab)`}>
+                        View <span aria-hidden="true">↗︎</span>
+                      </a>
+                      <a href={`${href}?download`} download aria-label={`Download ${label} (PDF)`}>
+                        Download <span aria-hidden="true">↓</span>
+                      </a>
+                    </div>
+                  );
+                })}
+              </nav>
             </div>
           </div>
         </section>

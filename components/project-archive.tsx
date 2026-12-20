@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { allProjects } from "@/data/portfolio";
-import { ProjectRepoLink } from "./project-repo-link";
+import type { Project } from "@/data/portfolio";
+import { ProjectTitle } from "./project-title";
 
-const filters = ["All", ...new Set(allProjects.flatMap((project) => project.stack))];
-
-export function ProjectArchive() {
+export function ProjectArchive({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState("All");
-  const visible = allProjects.filter((project) => filter === "All" || project.stack.includes(filter));
+  const filters = ["All", ...new Set(projects.flatMap((project) => project.stack))];
+  const visible = projects.filter((project) => filter === "All" || project.stack.includes(filter));
 
   return (
     <div className="archive-catalog">
@@ -17,7 +16,7 @@ export function ProjectArchive() {
         <div className="archive-filters" role="group" aria-label="Filter projects by technology">
           {filters.map((item) => (
             <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>
-              {item}{item === "All" && <span>{allProjects.length}</span>}
+              {item}{item === "All" && <span>{projects.length}</span>}
             </button>
           ))}
         </div>
@@ -35,10 +34,7 @@ export function ProjectArchive() {
             </div>
             <div className="projects-archive-card-body">
               <span className="projects-archive-card-type">{project.type}</span>
-              <div className="project-title-row">
-                <h2>{project.name}</h2>
-                <ProjectRepoLink project={project} />
-              </div>
+              <ProjectTitle as="h2" project={project} />
               <p>{project.description}</p>
               <div className="projects-archive-card-tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
             </div>
