@@ -3,6 +3,7 @@ import { ProjectArchive } from "@/components/project-archive";
 import { PixelMark } from "@/components/pixel-mark";
 import { PixelScene } from "@/components/pixel-scene";
 import { PageMotion } from "@/components/page-motion";
+import { allProjects } from "@/data/portfolio";
 
 export default function ProjectsPage() {
   return (
@@ -16,7 +17,7 @@ export default function ProjectsPage() {
           <PixelMark name="archive" />
           <h1>Projects<span className="heading-dot">.</span></h1>
         </section>
-        <ProjectArchive />
+        <ProjectArchive projects={allProjects} />
         <footer className="projects-archive-footer">
           <span>Have something in mind?</span>
           <a href="mailto:asnaweeezor@gmail.com">Let&apos;s talk <span aria-hidden="true">↗</span></a>

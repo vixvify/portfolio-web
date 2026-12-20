@@ -2,40 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/portfolio";
 import { PixelMark } from "./pixel-mark";
-import { ProjectRepoLink } from "./project-repo-link";
-
-function getGithubAvatarUrl(username: string) {
-  return `https://github.com/${username}.png`;
-}
-
-function Collaborators({ index }: { index: number }) {
-  const project = projects[index];
-  if (!project.collaborators) return null;
-
-  return (
-    <div className="mt-5 flex items-center gap-3">
-      <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--muted)]">With</span>
-      <div className="flex -space-x-2">
-        {project.collaborators.map((collaborator) => {
-          const name = collaborator.name ?? collaborator.username;
-          const avatar = collaborator.avatarUrl || getGithubAvatarUrl(collaborator.username);
-          return (
-            <a
-              key={collaborator.username}
-              href={`https://github.com/${collaborator.username}`}
-              target="_blank"
-              rel="noreferrer"
-              title={name}
-              className="relative inline-block transition-transform hover:-translate-y-1"
-            >
-              <Image src={avatar} alt={name} width={28} height={28} unoptimized className="size-7 rounded-full border border-[var(--line)] bg-[var(--paper)]" />
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
+import { ProjectTitle } from "./project-title";
 
 export function ProjectsSection() {
   return (
@@ -55,7 +22,7 @@ export function ProjectsSection() {
         </Link>
       </div>
       <div className="work-gallery">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <article
             key={project.name}
             data-scroll-motion
@@ -65,19 +32,9 @@ export function ProjectsSection() {
               {project.image && <Image src={project.image} alt={`${project.name} preview`} fill sizes="(min-width: 1200px) 38vw, (min-width: 700px) 45vw, 94vw" className="object-cover" />}
             </div>
             <div className="print-caption">
-              <div>
-                <p className="project-type">{project.type}</p>
-                <div className="project-title-row">
-                  <h3>{project.name}</h3>
-                  <ProjectRepoLink project={project} />
-                </div>
-              </div>
-              <details>
-                <summary aria-label={`Details for ${project.name}`}>Details</summary>
-                <p>{project.description}</p>
-                <p className="technology">{project.stack.join(" · ")}</p>
-                <Collaborators index={index} />
-              </details>
+              <p className="project-type">{project.type}</p>
+              <ProjectTitle project={project} />
+              <p className="technology">{project.stack.join(" · ")}</p>
             </div>
           </article>
         ))}

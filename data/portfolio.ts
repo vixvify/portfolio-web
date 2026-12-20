@@ -1,12 +1,7 @@
-type ProjectCollaborator = {
-  username: string;
-  name?: string;
-  avatarUrl?: string;
-};
+import { projectDetailsBySlug, type ProjectDetail } from "./project-details";
 
-export type Project = {
-  name: string;
-  repoUrl: string;
+type ProjectCard = {
+  slug: string;
   type: string;
   image: string;
   previewVideo?: string;
@@ -14,8 +9,14 @@ export type Project = {
   previewCaptions?: string;
   description: string;
   stack: string[];
-  collaborators?: ProjectCollaborator[];
 };
+
+export type Project = ProjectCard & Pick<ProjectDetail, "name" | "repoUrl">;
+
+function projectCard(card: ProjectCard): Project {
+  const { name, repoUrl } = projectDetailsBySlug[card.slug];
+  return { ...card, name, repoUrl };
+}
 
 export type Experience = {
   period: string;
@@ -102,31 +103,25 @@ export const tools = [
   { name: "Postman", icon: "postman", color: "#ff6c37" },
 ];
 
-export const projects: Project[] = [
+const selectedCards: ProjectCard[] = [
   {
-    name: "D-Track",
-    repoUrl: "https://github.com/ParkPawapon/worklog-pa-fe",
+    slug: "d-track",
     type: "Internal platform",
     image: "/d-track.png",
     description:
       "An internal work tracking and performance management system for KMUTT's Finance Office, featuring daily task tracking, performance evaluation, organizational management, and reporting.",
     stack: ["Next.js", "Golang"],
-    collaborators: [
-      {
-        username: "ParkPawapon",
-        name: "ParkPawapon",
-        avatarUrl: "",
-      },
-      {
-        username: "aukabanana",
-        name: "aukabanana",
-        avatarUrl: "",
-      },
-    ],
   },
   {
-    name: "Bangmod Guesser",
-    repoUrl: "https://github.com/vixvify/bangmod-guesser",
+    slug: "kmutt-erp",
+    type: "KMUTT · In development",
+    image: "/coming-soon.png",
+    description:
+      "An ERP system for KMUTT’s Faculty of Engineering to manage finance approvals, procurement contracts, and petty cash records.",
+    stack: ["Next.js", "C#", "ASP.NET Core"],
+  },
+  {
+    slug: "bangmod-guesser",
     type: "University Gameplay",
     image: "/bmg.png",
     description:
@@ -134,103 +129,17 @@ export const projects: Project[] = [
     stack: ["Next.js"],
     previewVideo: "/previews/bmg.mp4",
     previewDescription: "Guess where each photo was taken on the KMUTT campus.",
-    collaborators: [
-      {
-        username: "Auntonin",
-        name: "Auntonin",
-        avatarUrl: "",
-      },
-      {
-        username: "burqmet",
-        name: "burqmet",
-        avatarUrl: "",
-      },
-    ],
   },
   {
-    name: "ACS Website",
-    repoUrl: "https://github.com/Narutchai01/acs-fe",
+    slug: "acs-website",
     type: "Department website",
     image: "/acs.png",
     description:
       "The official website for the Applied Computer Science department at KMUTT, showcasing program information and activities.",
     stack: ["Next.js", "Elysia"],
-    collaborators: [
-      {
-        username: "Narutchai01",
-        name: "Narutchai",
-        avatarUrl: "",
-      },
-      {
-        username: "suchanan09",
-        name: "ZM",
-        avatarUrl: "",
-      },
-      {
-        username: "chanatip03",
-        name: "Chanatip",
-        avatarUrl: "",
-      },
-    ],
   },
   {
-    name: "Fluxen",
-    repoUrl: "https://github.com/vixvify/fluxen-core-service",
-    type: "Job Queue & Task Processing Engine",
-    image: "/fluxen.png",
-    description:
-      "A Go-powered job queue engine designed for asynchronous task processing, concurrent worker management, job scheduling, and reliable background execution.",
-    stack: ["Golang"],
-  },
-  {
-    name: "Cinefind",
-    repoUrl: "https://github.com/vixvify/cinefind-system",
-    type: "AI Recommendation System",
-    image: "/cinefind.png",
-    description:
-      "An AI-powered movie recommendation system that suggests movies based on user preferences using content-based filtering and TF-IDF.",
-    stack: ["Next.js", "Python"],
-  },
-  {
-    name: "Veilframe",
-    repoUrl: "https://github.com/vixvify/veilframe-app",
-    type: "Computer Vision Application",
-    image: "/veilframe.png",
-    previewVideo: "/previews/veilframe.mp4",
-    previewDescription:
-      "Protect video privacy with intelligent object detection and selective blurring.",
-    description:
-      "An intelligent video privacy application that uses computer vision to detect and selectively blur sensitive objects, allowing users to control what remains visible while preserving the original video context.",
-    stack: ["Tauri", "Python"],
-  },
-];
-
-export const allProjects: Project[] = [
-  ...projects,
-  {
-    name: "Yoodee",
-    repoUrl: "https://github.com/INTECH-Software-House/property-billing-api",
-    type: "Condo billing system",
-    image: "/coming-soon.png",
-    description:
-      "A condo billing management system for tracking resident charges, invoices, and payment records.",
-    stack: ["NestJS"],
-    collaborators: [
-      {
-        username: "ParkPawapon",
-        name: "ParkPawapon",
-        avatarUrl: "",
-      },
-      {
-        username: "aukabanana",
-        name: "aukabanana",
-        avatarUrl: "",
-      },
-    ],
-  },
-  {
-    name: "ByteForge",
-    repoUrl: "https://github.com/vixvify/byteforge-game",
+    slug: "byteforge",
     type: "Desktop Game",
     image: "/cipher.png",
     previewVideo: "/previews/cipher.mp4",
@@ -240,8 +149,45 @@ export const allProjects: Project[] = [
     stack: ["Java"],
   },
   {
-    name: "Neurosight",
-    repoUrl: "https://github.com/vixvify/neurosight-system",
+    slug: "cinefind",
+    type: "AI Recommendation System",
+    image: "/cinefind.png",
+    description:
+      "An AI-powered movie recommendation system that suggests movies based on user preferences using content-based filtering and TF-IDF.",
+    stack: ["Next.js", "Python"],
+  },
+];
+
+const otherCards: ProjectCard[] = [
+  {
+    slug: "yoodee",
+    type: "Condo billing system",
+    image: "/coming-soon.png",
+    description:
+      "A condo billing management system for tracking resident charges, invoices, and payment records.",
+    stack: ["NestJS"],
+  },
+  {
+    slug: "fluxen",
+    type: "Job Queue & Task Processing Engine",
+    image: "/fluxen.png",
+    description:
+      "A Go-powered job queue engine designed for asynchronous task processing, concurrent worker management, job scheduling, and reliable background execution.",
+    stack: ["Golang"],
+  },
+  {
+    slug: "veilframe",
+    type: "Computer Vision Application",
+    image: "/veilframe.png",
+    previewVideo: "/previews/veilframe.mp4",
+    previewDescription:
+      "Protect video privacy with intelligent object detection and selective blurring.",
+    description:
+      "An intelligent video privacy application that uses computer vision to detect and selectively blur sensitive objects, allowing users to control what remains visible while preserving the original video context.",
+    stack: ["Tauri", "Python"],
+  },
+  {
+    slug: "neurosight",
     type: "Medical AI & Computer Vision",
     image: "/neuro.png",
     previewDescription:
@@ -252,24 +198,15 @@ export const allProjects: Project[] = [
   },
 
   {
-    name: "Pirahus",
-    repoUrl: "https://github.com/Some1Names/PirahusNext",
+    slug: "pirahus",
     type: "Web platform",
     image: "/pirahus.png",
     description:
       "A code-sibling matching platform where students earn points and exchange clues to discover their paired senior.",
     stack: ["Next.js"],
-    collaborators: [
-      {
-        username: "Some1Names",
-        name: "Some1Names",
-        avatarUrl: "",
-      },
-    ],
   },
   {
-    name: "Matrix Solver",
-    repoUrl: "https://github.com/vixvify/matrix-solver",
+    slug: "matrix-solver",
     type: "Web Application",
     image: "/ms.png",
     description:
@@ -277,24 +214,15 @@ export const allProjects: Project[] = [
     stack: ["Next.js"],
   },
   {
-    name: "Glory",
-    repoUrl: "https://github.com/vixvify/glory-portal",
+    slug: "glory",
     type: "Movie Streaming Platform",
     image: "/glory.png",
     description:
       "A full-stack Thai movie streaming platform featuring movie playback, category browsing, reviews, and personalized watchlists.",
     stack: ["Next.js", "Elysia"],
-    collaborators: [
-      {
-        username: "Some1Names",
-        name: "Some1Names",
-        avatarUrl: "",
-      },
-    ],
   },
   {
-    name: "Launchyard",
-    repoUrl: "https://github.com/vixvify/launchyard-app",
+    slug: "launchyard",
     type: "Developer Productivity Tool",
     image: "/lyd.png",
     description:
@@ -302,8 +230,7 @@ export const allProjects: Project[] = [
     stack: ["Tauri", "Rust"],
   },
   {
-    name: "Bangkok Planetarium",
-    repoUrl: "https://github.com/vixvify/planetarium",
+    slug: "bangkok-planetarium",
     type: "Web simulation",
     image: "/bangkok planetarium.png",
     description: "A web-based simulation of Bangkok Planetarium.",
@@ -313,8 +240,7 @@ export const allProjects: Project[] = [
     stack: ["Next.js"],
   },
   {
-    name: "Matrix-analyzer",
-    repoUrl: "https://github.com/vixvify/matrix-analyzer",
+    slug: "matrix-analyzer",
     type: "Web Application",
     image: "/ma.png",
     description:
@@ -322,8 +248,7 @@ export const allProjects: Project[] = [
     stack: ["Next.js"],
   },
   {
-    name: "Letter from Where",
-    repoUrl: "https://github.com/vixvify/letter-from-where",
+    slug: "letter-from-where",
     type: "Storytelling website",
     image: "/letterfromwhere.png",
     description:
@@ -331,6 +256,9 @@ export const allProjects: Project[] = [
     stack: ["Next.js"],
   },
 ];
+
+export const projects = selectedCards.map(projectCard);
+export const allProjects = [...projects, ...otherCards.map(projectCard)];
 
 export const profilePhoto: string | null = "/profile.png";
 
