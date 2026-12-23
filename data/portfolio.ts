@@ -168,14 +168,6 @@ const otherCards: ProjectCard[] = [
     stack: ["NestJS"],
   },
   {
-    slug: "fluxen",
-    type: "Job Queue & Task Processing Engine",
-    image: "/fluxen.png",
-    description:
-      "A Go-powered job queue engine designed for asynchronous task processing, concurrent worker management, job scheduling, and reliable background execution.",
-    stack: ["Golang"],
-  },
-  {
     slug: "veilframe",
     type: "Computer Vision Application",
     image: "/veilframe.png",
