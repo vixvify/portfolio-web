@@ -168,6 +168,14 @@ const otherCards: ProjectCard[] = [
     stack: ["NestJS"],
   },
   {
+    slug: "workora",
+    type: "Co-working Space Management System",
+    image: "/workora.png",
+    description:
+      "A co-working space management platform for workspace reservations, membership management, payment processing, and real-time space availability.",
+    stack: ["Next.js", "ASP.NET Core"],
+  },
+  {
     slug: "veilframe",
     type: "Computer Vision Application",
     image: "/veilframe.png",

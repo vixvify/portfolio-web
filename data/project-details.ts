@@ -1,9 +1,3 @@
-/**
- * English project-detail content for the portfolio.
- * 17 entries. The project summaries and contributor credits can be joined
- * to the existing Project[] by exact name; the ERP entry is new.
- * See portfolio-project-details.md for source/verification notes.
- */
 export type ProjectDetail = {
   name: string;
   slug: string;
@@ -22,7 +16,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     name: "D-Track",
     slug: "d-track",
-    repoUrl: "https://github.com/ParkPawapon/worklog-pa-fe",
+    repoUrl: null,
     overview: [
       "D-Track is an internal work tracking and performance management platform developed for KMUTT’s Finance Office. It centralizes daily work records, employee and organizational information, performance cycles, KPI definitions, administrative review, and organization-level reporting. The system supports distinct employee, manager, and administrative workflows.",
       "The application consists of a Next.js frontend, a Go/Gin backend, and a PostgreSQL database. The backend follows Clean Architecture with repositories and use cases, integrates Redis and private object storage, and implements session-based authentication and role permissions. Separate infrastructure configuration supports local and staging environments, with production-oriented deployment guidance.",
@@ -164,7 +158,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     name: "ACS Website",
     slug: "acs-website",
-    repoUrl: "https://github.com/asc-base/acs-portal",
+    repoUrl: null,
     overview: [
       "The ACS Website is the official departmental portal for Applied Computer Science at KMUTT. It presents curriculum and course information, staff and student profiles, news, student projects, and academic activities through a public website and an administrative workspace for managing departmental content.",
       "The current architecture separates a Next.js portal from an Elysia backend. The portal uses feature-based services and repositories, while the backend manages structured academic data with PostgreSQL and Prisma, authentication with Better Auth, and media through S3-compatible RustFS. The infrastructure repository provides separate environment configuration and containerized releases.",
@@ -342,7 +336,7 @@ export const projectDetails: ProjectDetail[] = [
   {
     name: "Yoodee",
     slug: "yoodee",
-    repoUrl: "https://github.com/INTECH-Software-House/property-billing-api",
+    repoUrl: null,
     overview: [
       "Yoodee is a condominium billing management system designed to support property administration by organizing resident charges, invoices, and payment records. It aims to make recurring billing information easier for property managers to maintain and retrieve from a centralized system.",
       "The backend is developed as an API using NestJS, with the application’s core purpose centered on managing billing records and the relationships between residents, charges, and payments.",
@@ -368,6 +362,38 @@ export const projectDetails: ProjectDetail[] = [
       {
         username: "aukabanana",
         name: "aukabanana",
+      },
+    ],
+  },
+  {
+    name: "Workora",
+    slug: "workora",
+    repoUrl: "https://github.com/vixvify/workora-service",
+    overview: [
+      "Workora is a co-working space management platform designed to streamline workspace reservations, membership management, and space availability. The platform provides a centralized system for users to discover and reserve workspaces while enabling administrators to manage facilities and bookings efficiently.",
+      "The application is developed using Next.js for the frontend and ASP.NET Core for the backend, with a layered architecture that separates business logic, data access, and API endpoints to improve maintainability and scalability.",
+    ],
+    techStack: [
+      {
+        category: "Frontend",
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Material UI"],
+      },
+      {
+        category: "Backend",
+        technologies: ["C#", "ASP.NET Core"],
+      },
+      {
+        category: "Database",
+        technologies: ["PostgreSQL"],
+      },
+    ],
+    contributors: [
+      {
+        username: "vixvify",
+        name: "Asnawee Ezor",
+        role: "Full-Stack Developer",
+        contribution:
+          "Responsible for end-to-end application development, including frontend implementation, backend architecture, database design, RESTful API development, and workspace reservation business logic.",
       },
     ],
   },
