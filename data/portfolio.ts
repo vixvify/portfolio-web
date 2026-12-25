@@ -115,7 +115,7 @@ const selectedCards: ProjectCard[] = [
   {
     slug: "kmutt-erp",
     type: "KMUTT · In development",
-    image: "/coming-soon.png",
+    image: "/erp.png",
     description:
       "An ERP system for KMUTT’s Faculty of Engineering to manage finance approvals, procurement contracts, and petty cash records.",
     stack: ["Next.js", "C#", "ASP.NET Core"],
@@ -162,7 +162,7 @@ const otherCards: ProjectCard[] = [
   {
     slug: "yoodee",
     type: "Condo billing system",
-    image: "/coming-soon.png",
+    image: "/yoodee.png",
     description:
       "A condo billing management system for tracking resident charges, invoices, and payment records.",
     stack: ["NestJS"],
